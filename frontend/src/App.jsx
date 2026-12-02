@@ -3,6 +3,23 @@ import IntroScreen from "./components/IntroScreen";
 import ChatScreen from "./components/ChatScreen";
 import "./App.css";
 
+function appendFactUnique(prevFacts, newFact) {
+  if (!newFact || prevFacts.includes(newFact)) {
+    return prevFacts;
+  }
+  return [...prevFacts, newFact];
+}
+
+function formatChoiceAsBubbleText(label) {
+  const cleaned = label
+    .replace(/^ask\s+(about\s+|how\s+|what\s+|why\s+)?/i, "")
+    .replace(/^explore\s+/i, "")
+    .trim();
+
+  if (!cleaned) return label;
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
 export default function App() {
   const [profile, setProfile] = useState(null);
   const [currentNode, setCurrentNode] = useState(null);
@@ -14,7 +31,6 @@ export default function App() {
   const [serverOnline, setServerOnline] = useState(true);
   const [error, setError] = useState(null);
 
-  // Initial profile fetch
   useEffect(() => {
     async function fetchProfile() {
       try {
@@ -38,7 +54,6 @@ export default function App() {
     fetchProfile();
   }, []);
 
-  // Live backend status check (Online / Offline microinteraction)
   useEffect(() => {
     async function checkHealth() {
       try {
@@ -75,7 +90,14 @@ export default function App() {
 
       await pause(750);
 
-      setMessages([{ sender: "figure", text: startNode.text }]);
+      setMessages([
+        {
+          sender: "figure",
+          text: startNode.text,
+          media: startNode.media || null
+        }
+      ]);
+
       if (startNode.factUnlocked) {
         setUnlockedFacts([startNode.factUnlocked]);
         setLatestFact(startNode.factUnlocked);
@@ -91,8 +113,8 @@ export default function App() {
   async function handleSelectChoice(choice, choiceIndex) {
     if (!currentNode || isTyping) return;
 
-    // Immediately show user's message + typing bubble for instant feedback
-    setMessages((prev) => [...prev, { sender: "user", text: choice.label }]);
+    const spokenText = formatChoiceAsBubbleText(choice.label);
+    setMessages((prev) => [...prev, { sender: "user", text: spokenText }]);
     setIsTyping(true);
     setError(null);
 
@@ -115,16 +137,62 @@ export default function App() {
 
       const { nextNode } = await res.json();
 
-      setMessages((prev) => [...prev, { sender: "figure", text: nextNode.text }]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          sender: "figure",
+          text: nextNode.text,
+          media: nextNode.media || null
+        }
+      ]);
 
-      if (nextNode.factUnlocked && !unlockedFacts.includes(nextNode.factUnlocked)) {
-        setUnlockedFacts((prev) => [...prev, nextNode.factUnlocked]);
+      if (nextNode.factUnlocked) {
+        setUnlockedFacts((prev) => appendFactUnique(prev, nextNode.factUnlocked));
         setLatestFact(nextNode.factUnlocked);
       }
 
       setCurrentNode(nextNode);
     } catch (err) {
       setError(err.message || "Error advancing conversation.");
+    } finally {
+      setIsTyping(false);
+    }
+  }
+
+  async function handleSendMessage(text) {
+    const trimmed = text.trim();
+    if (!trimmed || isTyping) return;
+
+    setMessages((prev) => [...prev, { sender: "user", text: trimmed }]);
+    setIsTyping(true);
+    setError(null);
+
+    try {
+      const [res] = await Promise.all([
+        fetch("/api/conversation/message", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: trimmed })
+        }),
+        pause(700)
+      ]);
+
+      if (!res.ok) {
+        throw new Error(`Failed to send message (${res.status})`);
+      }
+
+      const data = await res.json();
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          sender: "figure",
+          text: data.reply,
+          media: data.media || null
+        }
+      ]);
+    } catch (err) {
+      setError(err.message || "Could not send message.");
     } finally {
       setIsTyping(false);
     }
@@ -178,6 +246,7 @@ export default function App() {
             isTyping={isTyping}
             serverOnline={serverOnline}
             onSelectChoice={handleSelectChoice}
+            onSendMessage={handleSendMessage}
             onRestart={handleRestart}
           />
         )}

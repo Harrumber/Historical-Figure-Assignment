@@ -13,6 +13,68 @@ function loadDialogueData() {
   return JSON.parse(raw);
 }
 
+function normalizeText(input) {
+  return input
+    .toLowerCase()
+    .replace(/[^a-z0-9\s']/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function matchesKeyword(normalizedText, keyword) {
+  const normalizedKeyword = normalizeText(keyword);
+  if (!normalizedKeyword) return false;
+  const escaped = normalizedKeyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`(^|\\s)${escaped}(\\s|$)`);
+  return pattern.test(normalizedText);
+}
+
+function resolveIntent(messageText, intents) {
+  if (!intents) {
+    return {
+      intent: "fallback",
+      reply: "I'm not sure how to answer that. Try choosing one of the options above!",
+      media: null
+    };
+  }
+
+  const normalized = normalizeText(messageText);
+
+  // Order matters so more specific multi-word phrases are checked before broad words
+  const orderedKeys = [
+    "user_feeling_good",
+    "user_feeling_bad",
+    "how_are_you",
+    "greeting",
+    "goodbye",
+    "popular_song",
+    "favourite_song",
+    "first_hit",
+    "popular_album",
+    "popular_video",
+    "well_known_song",
+    "where_listen",
+    "where_watch"
+  ];
+
+  for (const key of orderedKeys) {
+    const entry = intents[key];
+    if (entry?.keywords?.some((kw) => matchesKeyword(normalized, kw))) {
+      return {
+        intent: key,
+        reply: entry.reply,
+        media: entry.media || null
+      };
+    }
+  }
+
+  return {
+    intent: "fallback",
+    reply: intents.fallback?.reply || "Try one of the conversation choices above.",
+    media: intents.fallback?.media || null
+  };
+}
+
 // GET /api/conversation/profile
 router.get("/profile", (_req, res) => {
   try {
@@ -28,7 +90,6 @@ router.get("/profile", (_req, res) => {
 router.get("/node/:nodeId", (req, res) => {
   const { nodeId } = req.params;
 
-  // Basic allowlist validation for node IDs (letters, numbers, underscores, hyphens)
   if (!/^[a-zA-Z0-9_-]{1,64}$/.test(nodeId)) {
     return res.status(400).json({ error: "Invalid conversation node ID format." });
   }
@@ -49,7 +110,6 @@ router.get("/node/:nodeId", (req, res) => {
 });
 
 // POST /api/conversation/step
-// Accepts { currentNodeId, choiceIndex } and returns the next node on the server
 router.post("/step", (req, res) => {
   const { currentNodeId, choiceIndex } = req.body ?? {};
 
@@ -89,6 +149,26 @@ router.post("/step", (req, res) => {
   } catch (err) {
     console.error("Failed to process conversation step:", err);
     res.status(500).json({ error: "Error advancing conversation." });
+  }
+});
+
+// POST /api/conversation/message
+router.post("/message", (req, res) => {
+  const { message } = req.body ?? {};
+
+  if (typeof message !== "string" || !message.trim() || message.length > 300) {
+    return res.status(400).json({
+      error: "Please provide a non-empty message up to 300 characters."
+    });
+  }
+
+  try {
+    const data = loadDialogueData();
+    const matched = resolveIntent(message, data.intents);
+    res.json(matched);
+  } catch (err) {
+    console.error("Failed to process typed message:", err);
+    res.status(500).json({ error: "Error processing message." });
   }
 });
 

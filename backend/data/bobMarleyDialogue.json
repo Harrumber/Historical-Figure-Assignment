@@ -1,6 +1,5 @@
 {
   "profile": {
-    "id": "bob-marley",
     "name": "Bob Marley",
     "years": "1945–1981",
     "tagline": "Reggae Pioneer · Cultural Icon · Voice for Peace & Unity",
@@ -160,6 +159,99 @@
       "factUnlocked": "Bob Marley was posthumously awarded the Jamaican Order of Merit in 1981 and inducted into the Rock and Roll Hall of Fame in 1994.",
       "choices": [],
       "isEnding": true
+    }
+  },
+  "intents": {
+    "greeting": {
+      "keywords": ["hello", "hi", "hey", "greetings", "yo", "good morning", "good afternoon", "good evening"],
+      "reply": "Greetings, friend! Good to reason with you, ya know? Pick one of the choices above, ask about my songs or videos, or tell me what's on your mind."
+    },
+    "how_are_you": {
+      "keywords": ["how are you", "how r u", "how are u", "you okay", "how you doing", "how are things"],
+      "reply": "I'm feeling the rhythm and keeping my spirit strong, ya know? The music and the message keep me moving forward. How are you doing today?"
+    },
+    "user_feeling_good": {
+      "keywords": ["im good", "i'm good", "im okay", "i'm okay", "im ok", "i'm ok", "doing good", "doing well", "all good", "im fine", "i'm fine", "great"],
+      "reply": "Blessings, ya know! Good to hear your spirit is up. Whenever you're ready, we can talk about Trench Town, the One Love concert, a favourite song, or a music video."
+    },
+    "user_feeling_bad": {
+      "keywords": ["im bad", "i'm bad", "not good", "not okay", "not ok", "feeling down", "feel down", "sad", "rough day", "struggling", "tired", "stressed"],
+      "reply": "Don't let the pressure weigh you down too heavy, friend. Remember that one good thing about music: when it hits you, you feel no pain. Whenever you want to shift gears, ask me for a tune, a video, or pick a topic above."
+    },
+    "goodbye": {
+      "keywords": ["bye", "goodbye", "see you", "see ya", "peace", "peace out", "farewell", "later"],
+      "reply": "Walk good, my friend! Love the life you live, live the life you love—and come back whenever you want to reason again."
+    },
+    "popular_song": {
+      "keywords": ["most popular song", "popular song", "top song", "biggest song", "most streamed", "popular track"],
+      "reply": "People still spin this one everywhere today, ya know? Give it a listen and feel the vibration:",
+      "media": {
+        "type": "spotify",
+        "url": "https://open.spotify.com/embed/track/5O4erNlJ74PIF6kGol1ZrC?utm_source=generator&si=e8989abccd8a40aa",
+        "title": "Most Popular Song on Spotify"
+      }
+    },
+    "favourite_song": {
+      "keywords": ["favourite song", "favorite song", "fav song", "best song", "love song", "message song"],
+      "reply": "Truthfully, I love any song that carries a real message—songs about unity, standing up for truth, and lifting people out of struggle. When music speaks love and freedom into people's hearts, that's the highest vibration of all, ya know?"
+    },
+    "first_hit": {
+      "keywords": ["first viral", "first hit", "no 1", "number one", "number 1", "breakthrough", "first big song", "first hit song"],
+      "reply": "When that fire first caught and started reaching people far and wide, it showed how strong a true melody can be. Have a listen right here:",
+      "media": {
+        "type": "spotify",
+        "url": "https://open.spotify.com/embed/track/3PQLYVskjUeRmRIfECsL0X?utm_source=generator&si=760e02541cc1438e",
+        "title": "Early Hit / Breakthrough Track"
+      }
+    },
+    "popular_album": {
+      "keywords": ["popular album", "mainstream album", "first album", "best album", "exodus", "album"],
+      "reply": "When an album reaches people across borders and carries the whole message from start to finish, that's something special, ya know? Check this album out:",
+      "media": {
+        "type": "spotify",
+        "url": "https://open.spotify.com/embed/album/1FictwFMH9Uv1LE8zw4pZu?utm_source=generator&si=3eb62074e74e4f21",
+        "title": "Popular Album on Spotify"
+      }
+    },
+    "popular_video": {
+      "keywords": ["most popular music video", "popular music video", "popular video", "top video", "best video"],
+      "reply": "Here's one of the big visual pieces people love to watch, ya know? Take a look:",
+      "media": {
+        "type": "video",
+        "url": "https://www.youtube.com/embed/69RdQFDuYPI?si=ef7xsKxOOsBvXLkS",
+        "title": "Popular Bob Marley Music Video"
+      }
+    },
+    "well_known_song": {
+      "keywords": ["well known", "well-known", "famous song", "classic song", "known song", "everyone knows"],
+      "reply": "Many folks know this one right away, ya know? Let the rhythm play and see how it moves you:",
+      "media": {
+        "type": "video",
+        "url": "https://www.youtube.com/embed/1ti2YCFgCoI?si=1t0-WYym7fmVW-86",
+        "title": "Well-Known Bob Marley Song"
+      }
+    },
+    "where_listen": {
+      "keywords": ["where can i listen", "where to listen", "listen to your music", "listen to music", "spotify", "stream your music"],
+      "reply": "You can check out my music right here on Spotify whenever you want to take in the vibes, ya know:",
+      "media": {
+        "type": "spotify",
+        "url": "https://open.spotify.com/embed/artist/2QsynagSdAqZj3U9HgDzjD?utm_source=generator&si=5b53132c5b584288",
+        "title": "Bob Marley on Spotify"
+      }
+    },
+    "where_watch": {
+      "keywords": ["where can i watch", "where to watch", "music videos", "watch videos", "youtube", "channel"],
+      "reply": "You can catch official videos and more over on the official Bob Marley YouTube channel—here's the link, ya know:",
+      "media": {
+        "type": "link",
+        "url": "https://youtube.com/@bobmarley?si=RtxaunfdP1go8BeY",
+        "linkLabel": "Watch on Official Bob Marley YouTube Channel",
+        "title": "Bob Marley Official YouTube Channel"
+      }
+    },
+    "fallback": {
+      "reply": "I hear what you're saying, ya know, though I don't have a specific answer for that off-script. Try asking about my 'most popular song', 'favourite song', 'popular album', 'music videos', or pick one of the choices above."
     }
   }
 }
