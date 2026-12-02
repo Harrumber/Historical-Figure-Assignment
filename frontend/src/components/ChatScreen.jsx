@@ -1,5 +1,71 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./ChatScreen.css";
+
+function MediaAttachment({ media }) {
+  if (!media || !media.url) return null;
+
+  if (media.type === "spotify") {
+    return (
+      <div className="media-card">
+        <iframe
+          src={media.url}
+          title={media.title || "Spotify player"}
+          width="100%"
+          height="352"
+          style={{ borderRadius: "12px" }}
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+        />
+      </div>
+    );
+  }
+
+  if (media.type === "video") {
+    return (
+      <div className="media-card">
+        <iframe
+          src={media.url}
+          title={media.title || "YouTube video player"}
+          width="100%"
+          height="240"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          loading="lazy"
+        />
+      </div>
+    );
+  }
+
+  if (media.type === "link") {
+    return (
+      <div className="media-card media-link-card">
+        <a
+          href={media.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="media-external-link"
+        >
+          {media.linkLabel || media.title || "Open Link"} ↗
+        </a>
+      </div>
+    );
+  }
+
+  if (media.type === "image") {
+    return (
+      <div className="media-card">
+        <img
+          src={media.url}
+          alt={media.title || "Historical image"}
+          className="media-image"
+        />
+      </div>
+    );
+  }
+
+  return null;
+}
 
 export default function ChatScreen({
   figureName,
@@ -10,14 +76,22 @@ export default function ChatScreen({
   isTyping,
   serverOnline,
   onSelectChoice,
+  onSendMessage,
   onRestart
 }) {
+  const [draft, setDraft] = useState("");
   const feedEndRef = useRef(null);
 
-  // Smoothly scroll to bottom whenever messages or typing indicator change
   useEffect(() => {
     feedEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping]);
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    if (!draft.trim() || isTyping) return;
+    onSendMessage(draft);
+    setDraft("");
+  }
 
   return (
     <div className="chat-layout">
@@ -55,6 +129,7 @@ export default function ChatScreen({
                 {msg.sender === "user" ? "You" : figureName}
               </span>
               <p>{msg.text}</p>
+              {msg.sender === "figure" && <MediaAttachment media={msg.media} />}
             </div>
           ))}
 
@@ -109,6 +184,31 @@ export default function ChatScreen({
               </div>
             )
           )}
+
+          <form className="composer-form" onSubmit={handleFormSubmit}>
+            <div className="composer-row">
+              <input
+                type="text"
+                className="composer-input"
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                placeholder={`Say hi to ${figureName}, ask for a song or video...`}
+                aria-label="Type a message"
+                maxLength={300}
+                disabled={isTyping}
+              />
+              <button
+                type="submit"
+                className="send-btn"
+                disabled={isTyping || !draft.trim()}
+              >
+                Send
+              </button>
+            </div>
+            <span className="composer-hint">
+              Try &ldquo;how are you&rdquo;, &ldquo;im good&rdquo;, &ldquo;im bad&rdquo;, &ldquo;most popular song&rdquo;, &ldquo;favourite song&rdquo;, or &ldquo;music videos&rdquo;.
+            </span>
+          </form>
         </div>
       </section>
 
