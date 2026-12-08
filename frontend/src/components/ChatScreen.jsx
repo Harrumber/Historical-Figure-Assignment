@@ -75,16 +75,20 @@ export default function ChatScreen({
   latestFact,
   isTyping,
   serverOnline,
+  animationsEnabled = true,
   onSelectChoice,
   onSendMessage,
   onRestart
 }) {
   const [draft, setDraft] = useState("");
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const feedEndRef = useRef(null);
 
   useEffect(() => {
-    feedEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isTyping]);
+    feedEndRef.current?.scrollIntoView({
+      behavior: animationsEnabled ? "smooth" : "auto"
+    });
+  }, [messages, isTyping, animationsEnabled]);
 
   function handleFormSubmit(e) {
     e.preventDefault();
@@ -114,6 +118,22 @@ export default function ChatScreen({
           </div>
           <button type="button" className="secondary-btn" onClick={onRestart}>
             Restart
+          </button>
+        </div>
+
+        {/* Mobile-only collapsible Historical Context drawer toggle */}
+        <div className="mobile-drawer-bar">
+          <button
+            type="button"
+            className="mobile-drawer-toggle"
+            aria-expanded={mobileDrawerOpen}
+            aria-controls="historical-context-panel"
+            onClick={() => setMobileDrawerOpen((prev) => !prev)}
+          >
+            <span>
+              View Historical Context &amp; Facts ({unlockedFacts.length})
+            </span>
+            <span aria-hidden="true">{mobileDrawerOpen ? "▲" : "▼"}</span>
           </button>
         </div>
 
@@ -212,7 +232,11 @@ export default function ChatScreen({
         </div>
       </section>
 
-      <aside className="context-sidebar" aria-label="Historical Context">
+      <aside
+        id="historical-context-panel"
+        className={`context-sidebar ${mobileDrawerOpen ? "drawer-open" : ""}`}
+        aria-label="Historical Context"
+      >
         <h3>Historical Context</h3>
         <div className="context-card">
           <p>

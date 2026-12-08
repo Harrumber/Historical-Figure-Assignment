@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import IntroScreen from "./components/IntroScreen";
 import ChatScreen from "./components/ChatScreen";
+import { HowItWorksModal, SettingsModal } from "./components/InfoModals";
 import "./App.css";
 
 function appendFactUnique(prevFacts, newFact) {
@@ -30,6 +31,13 @@ export default function App() {
   const [isTyping, setIsTyping] = useState(false);
   const [serverOnline, setServerOnline] = useState(true);
   const [error, setError] = useState(null);
+
+  const [showHowItWorks, setShowHowItWorks] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [settings, setSettings] = useState({
+    typingPacing: true,
+    animations: true
+  });
 
   useEffect(() => {
     async function fetchProfile() {
@@ -69,6 +77,7 @@ export default function App() {
   }, []);
 
   function pause(ms) {
+    if (!settings.typingPacing) return Promise.resolve();
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
@@ -86,9 +95,11 @@ export default function App() {
       setMessages([]);
       setUnlockedFacts([]);
       setLatestFact(null);
-      setIsTyping(true);
 
-      await pause(750);
+      if (settings.typingPacing) {
+        setIsTyping(true);
+        await pause(750);
+      }
 
       setMessages([
         {
@@ -208,10 +219,30 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${settings.animations ? "" : "no-animations"}`}>
       <header className="app-header">
-        <h1>Voices of History · Interactive Experience</h1>
-        <p>Explore the life, music, and message of Bob Marley</p>
+        <div className="app-header-inner">
+          <div>
+            <h1>Voices of History · Interactive Experience</h1>
+            <p>Explore the life, music, and message of Bob Marley</p>
+          </div>
+          <nav className="header-nav" aria-label="Primary navigation">
+            <button
+              type="button"
+              className="header-nav-btn"
+              onClick={() => setShowHowItWorks(true)}
+            >
+              How it Works
+            </button>
+            <button
+              type="button"
+              className="header-nav-btn"
+              onClick={() => setShowSettings(true)}
+            >
+              Settings
+            </button>
+          </nav>
+        </div>
       </header>
 
       <main className="app-content">
@@ -245,12 +276,24 @@ export default function App() {
             latestFact={latestFact}
             isTyping={isTyping}
             serverOnline={serverOnline}
+            animationsEnabled={settings.animations}
             onSelectChoice={handleSelectChoice}
             onSendMessage={handleSendMessage}
             onRestart={handleRestart}
           />
         )}
       </main>
+
+      <HowItWorksModal
+        isOpen={showHowItWorks}
+        onClose={() => setShowHowItWorks(false)}
+      />
+      <SettingsModal
+        isOpen={showSettings}
+        settings={settings}
+        onUpdateSettings={setSettings}
+        onClose={() => setShowSettings(false)}
+      />
     </div>
   );
 }

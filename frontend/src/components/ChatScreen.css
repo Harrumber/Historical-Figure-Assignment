@@ -66,6 +66,27 @@
   color: #6b7280;
 }
 
+/* Hidden on desktop, shown on mobile <= 768px */
+.mobile-drawer-bar {
+  display: none;
+  margin-top: 0.75rem;
+}
+
+.mobile-drawer-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #c7decb;
+  background-color: #f2f8f3;
+  color: #14361d;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
 .message-feed {
   display: flex;
   flex-direction: column;
@@ -361,6 +382,18 @@
 @media (max-width: 768px) {
   .chat-layout {
     grid-template-columns: 1fr;
+  }
+
+  .mobile-drawer-bar {
+    display: block;
+  }
+
+  .context-sidebar {
+    display: none;
+  }
+
+  .context-sidebar.drawer-open {
+    display: block;
   }
 
   .message-bubble {
