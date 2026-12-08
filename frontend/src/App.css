@@ -13,11 +13,28 @@ body {
   min-height: 100vh;
 }
 
+.app-shell.no-animations *,
+.app-shell.no-animations *::before,
+.app-shell.no-animations *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 .app-header {
   background: #14361d;
   color: #ffffff;
-  padding: 20px 24px;
+  padding: 18px 24px;
   border-bottom: 4px solid #f9a825;
+}
+
+.app-header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .app-header h1 {
@@ -29,6 +46,26 @@ body {
   margin: 4px 0 0;
   color: #d6e6da;
   font-size: 0.95rem;
+}
+
+.header-nav {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.header-nav-btn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.header-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .app-content {
