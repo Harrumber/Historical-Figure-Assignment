@@ -60,18 +60,22 @@ function resolveIntent(messageText, intents) {
     return {
       intent: "fallback",
       reply: "I'm not sure how to answer that. Try choosing one of the options above!",
-      media: null
+      media: null,
+      factUnlocked: null
     };
   }
 
   const normalized = normalizeText(messageText);
 
-  const orderedKeys = [
+  const priorityKeys = [
     "user_feeling_good",
     "user_feeling_bad",
     "how_are_you",
-    "greeting",
-    "goodbye",
+    "trench_town_info",
+    "rastafari_info",
+    "family_info",
+    "football_info",
+    "legacy_info",
     "popular_song",
     "favourite_song",
     "first_hit",
@@ -82,13 +86,22 @@ function resolveIntent(messageText, intents) {
     "where_watch"
   ];
 
+  // Include any additional keys from bobMarleyDialogue.json before greeting/goodbye
+  const trailingKeys = ["greeting", "goodbye"];
+  const extraKeys = Object.keys(intents).filter(
+    (k) => k !== "fallback" && !priorityKeys.includes(k) && !trailingKeys.includes(k)
+  );
+
+  const orderedKeys = [...priorityKeys, ...extraKeys, ...trailingKeys];
+
   for (const key of orderedKeys) {
     const entry = intents[key];
     if (entry?.keywords?.some((kw) => matchesKeyword(normalized, kw))) {
       return {
         intent: key,
         reply: entry.reply,
-        media: entry.media || null
+        media: entry.media || null,
+        factUnlocked: entry.factUnlocked || null
       };
     }
   }
@@ -96,10 +109,17 @@ function resolveIntent(messageText, intents) {
   return {
     intent: "fallback",
     reply: intents.fallback?.reply || "Try one of the conversation choices above.",
+    media: intents.fallback?.media || null,
+    factUnlocked: null
+  };
+
+
+  return {
+    intent: "fallback",
+    reply: intents.fallback?.reply || "Try one of the conversation choices above.",
     media: intents.fallback?.media || null
   };
 }
-
 // GET /api/conversation/profile
 router.get("/profile", (_req, res) => {
   try {

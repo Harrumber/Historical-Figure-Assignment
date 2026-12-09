@@ -243,6 +243,11 @@ export default function App() {
           media: data.media || null
         }
       ]);
+
+      if (data.factUnlocked) {
+        setUnlockedFacts((prev) => appendFactUnique(prev, data.factUnlocked));
+        setLatestFact(data.factUnlocked);
+      }
     } catch (err) {
       setError(err.message || "Could not send message.");
     } finally {

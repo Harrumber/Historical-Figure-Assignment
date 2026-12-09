@@ -172,96 +172,126 @@
     }
   },
   "intents": {
-    "greeting": {
-      "keywords": ["hello", "hi", "hey", "greetings", "yo", "good morning", "good afternoon", "good evening"],
-      "reply": "Greetings, friend! Good to reason with you, ya know? Pick one of the choices above, ask about my songs or videos, or tell me what's on your mind."
-    },
-    "how_are_you": {
-      "keywords": ["how are you", "how r u", "how are u", "you okay", "how you doing", "how are things"],
-      "reply": "I'm feeling the rhythm and keeping my spirit strong, ya know? The music and the message keep me moving forward. How are you doing today?"
-    },
     "user_feeling_good": {
-      "keywords": ["im good", "i'm good", "im okay", "i'm okay", "im ok", "i'm ok", "doing good", "doing well", "all good", "im fine", "i'm fine", "great"],
-      "reply": "Blessings, ya know! Good to hear your spirit is up. Whenever you're ready, we can talk about Trench Town, the One Love concert, a favourite song, or a music video."
+      "keywords": ["i am good", "i'm good", "doing great", "feeling great", "i'm well", "doing well", "fantastic", "happy"],
+      "reply": "Give thanks! Glad to hear your spirit is high and the vibes are positive today, my friend. What would you like to talk about?"
     },
     "user_feeling_bad": {
-      "keywords": ["im bad", "i'm bad", "not good", "not okay", "not ok", "feeling down", "feel down", "sad", "rough day", "struggling", "tired", "stressed"],
-      "reply": "Don't let the pressure weigh you down too heavy, friend. Remember that one good thing about music: when it hits you, you feel no pain. Whenever you want to shift gears, ask me for a tune, a video, or pick a topic above."
+      "keywords": ["bad day", "rough day", "feeling sad", "i'm sad", "stressed", "tired", "down", "anxious", "depressed", "not good"],
+      "reply": "Keep your head up, friend. Every little thing is gonna be alright, ya know? Put on some good music, breathe deep, and let the rhythm lift that weight off your shoulders."
     },
-    "goodbye": {
-      "keywords": ["bye", "goodbye", "see you", "see ya", "peace", "peace out", "farewell", "later"],
-      "reply": "Walk good, my friend! Love the life you live, live the life you love—and come back whenever you want to reason again."
+    "how_are_you": {
+      "keywords": ["how are you", "how you doing", "how's it going", "you alright", "how do you feel"],
+      "reply": "I'm irie, friend! Blessed with life, music, and good company here at Hope Road. How is your spirit today?"
+    },
+    "trench_town_info": {
+      "keywords": ["trench town", "ghetto", "government yard", "kingston", "grow up", "growing up", "childhood", "wailers", "joe higgs"],
+      "reply": "Trench Town was a tough concrete jungle, ya know, with poverty all around—but it was also full of soul and brotherhood. We lived in the government yards, sharing one guitar and learning harmonies from Joe Higgs. That's where The Wailers were born, and where we turned struggle into songs of hope.",
+      "factUnlocked": "Bob Marley moved to Trench Town in Kingston as a teenager and formed The Wailers in 1963 with Peter Tosh and Bunny Wailer."
+    },
+    "rastafari_info": {
+      "keywords": ["rastafari", "rasta", "haile selassie", "zion", "babylon", "spirituality", "faith", "religion", "beliefs", "dreadlocks", "ital"],
+      "reply": "Rastafari isn't just a religion to me—it's a way of life, livity, and knowing the Almighty within yourself. It teaches us to respect creation, stand up against oppression, and see all humanity as One Love under Jah.",
+      "factUnlocked": "Marley embraced the Rastafari movement in the mid-1960s, which deeply shaped his lyrics on spiritual liberation, African unity, and social justice."
+    },
+    "family_info": {
+      "keywords": ["family", "rita", "children", "kids", "ziggy", "damian", "stephen", "wife", "mother", "cedella", "parents"],
+      "reply": "Family is everything, ya know? My mother Cedella gave me my strength from early days in Nine Mile, and Rita stood beside me through thick and thin—singing in the I-Threes and raising our children with music and love. Seeing my kids carry the rhythm forward brings true joy to my spirit.",
+      "factUnlocked": "Bob Marley married Rita Anderson in 1966; she performed alongside him as a member of the vocal trio the I-Threes, and several of their children became Grammy-winning musicians."
+    },
+    "football_info": {
+      "keywords": ["football", "soccer", "sport", "ball", "play football", "hobby", "hobbies", "free time", "pitch"],
+      "reply": "Football is freedom! Right after music, football is my greatest love, ya know? Whenever we were on tour or at Hope Road, we'd kick ball for hours—it clears the mind, keeps the body sharp, and brings everybody together on the pitch.",
+      "factUnlocked": "An avid footballer, Marley played daily matches at 56 Hope Road and backstage on tour, famously saying, 'Football is a whole skill to itself. A whole world. A whole universe to itself.'"
+    },
+    "legacy_info": {
+      "keywords": ["legacy", "message", "remember", "future", "one love", "peace", "impact", "world", "inspiration"],
+      "reply": "My life is only important if I can help plenty of people. I don't care about riches—my richness is life forever. If future generations remember anything, let it be One Love: emancipate yourselves from mental slavery, stand up for your rights, and unite.",
+      "factUnlocked": "Bob Marley was posthumously awarded the Jamaican Order of Merit in 1981 and inducted into the Rock and Roll Hall of Fame in 1994."
     },
     "popular_song": {
-      "keywords": ["most popular song", "popular song", "top song", "biggest song", "most streamed", "popular track"],
-      "reply": "People still spin this one everywhere today, ya know? Give it a listen and feel the vibration:",
+      "keywords": ["most popular song", "biggest hit", "top song", "number one song", "most streamed"],
+      "reply": "People all over the world sing along to 'Three Little Birds' and 'One Love'—those melodies travel everywhere! Have a listen right here.",
       "media": {
         "type": "spotify",
-        "url": "https://open.spotify.com/embed/track/5O4erNlJ74PIF6kGol1ZrC?utm_source=generator&si=e8989abccd8a40aa",
-        "title": "Most Popular Song on Spotify"
+        "title": "Three Little Birds – Bob Marley & The Wailers",
+        "embedUrl": "https://open.spotify.com/embed/track/6A9mKJOFRPMP2vhcNmrf61"
       }
     },
     "favourite_song": {
-      "keywords": ["favourite song", "favorite song", "fav song", "best song", "love song", "message song"],
-      "reply": "Truthfully, I love any song that carries a real message—songs about unity, standing up for truth, and lifting people out of struggle. When music speaks love and freedom into people's hearts, that's the highest vibration of all, ya know?"
-    },
-    "first_hit": {
-      "keywords": ["first viral", "first hit", "no 1", "number one", "number 1", "breakthrough", "first big song", "first hit song"],
-      "reply": "When that fire first caught and started reaching people far and wide, it showed how strong a true melody can be. Have a listen right here:",
+      "keywords": ["favourite song", "favorite song", "love singing", "personal favourite", "personal favorite"],
+      "reply": "'Redemption Song' holds a very special place in my soul—just me, my acoustic guitar, and Marcus Garvey's message about freeing our minds from mental slavery.",
       "media": {
         "type": "spotify",
-        "url": "https://open.spotify.com/embed/track/3PQLYVskjUeRmRIfECsL0X?utm_source=generator&si=760e02541cc1438e",
-        "title": "Early Hit / Breakthrough Track"
+        "title": "Redemption Song – Bob Marley & The Wailers",
+        "embedUrl": "https://open.spotify.com/embed/track/26PwuMotZqcczKLHi4Htz3"
+      }
+    },
+    "first_hit": {
+      "keywords": ["first hit", "first song", "first single", "started it all", "simmer down"],
+      "reply": "Our first big breakthrough in Jamaica was 'Simmer Down' back in 1964 at Studio One with The Skatalites. We were calling on the rude boys in Kingston to cool down and come together.",
+      "media": {
+        "type": "spotify",
+        "title": "Simmer Down – The Wailers",
+        "embedUrl": "https://open.spotify.com/embed/track/4n2H6F2M3x5M0L3s6j7q8P"
       }
     },
     "popular_album": {
-      "keywords": ["popular album", "mainstream album", "first album", "best album", "exodus", "album"],
-      "reply": "When an album reaches people across borders and carries the whole message from start to finish, that's something special, ya know? Check this album out:",
+      "keywords": ["album", "record", "legend", "exodus", "best album", "popular album"],
+      "reply": "'Exodus' (1977) poured out our heart while we were in London, and 'Legend' brings together the anthems that united millions around the world.",
       "media": {
         "type": "spotify",
-        "url": "https://open.spotify.com/embed/album/1FictwFMH9Uv1LE8zw4pZu?utm_source=generator&si=3eb62074e74e4f21",
-        "title": "Popular Album on Spotify"
+        "title": "Legend (Deluxe Edition) – Bob Marley & The Wailers",
+        "embedUrl": "https://open.spotify.com/embed/album/4m2880jivSbbyEGAKfITCa"
       }
     },
     "popular_video": {
-      "keywords": ["most popular music video", "popular music video", "popular video", "top video", "best video"],
-      "reply": "Here's one of the big visual pieces people love to watch, ya know? Take a look:",
+      "keywords": ["video", "music video", "watch", "youtube", "live performance"],
+      "reply": "Here is 'Is This Love'—filmed in London at the Keskidee Centre, full of joy, dancing, and community spirit!",
       "media": {
-        "type": "video",
-        "url": "https://www.youtube.com/embed/69RdQFDuYPI?si=ef7xsKxOOsBvXLkS",
-        "title": "Popular Bob Marley Music Video"
+        "type": "youtube",
+        "title": "Bob Marley & The Wailers – Is This Love (Official Music Video)",
+        "embedUrl": "https://www.youtube.com/embed/CHekNnySAfM"
       }
     },
     "well_known_song": {
-      "keywords": ["well known", "well-known", "famous song", "classic song", "known song", "everyone knows"],
-      "reply": "Many folks know this one right away, ya know? Let the rhythm play and see how it moves you:",
+      "keywords": ["song", "music", "track", "sing", "anthem", "no woman no cry", "buffalo soldier", "jamming"],
+      "reply": "'No Woman, No Cry' takes me straight back to the government yards in Trench Town, sharing cornmeal porridge and remembering good friends we lost along the way.",
       "media": {
-        "type": "video",
-        "url": "https://www.youtube.com/embed/1ti2YCFgCoI?si=1t0-WYym7fmVW-86",
-        "title": "Well-Known Bob Marley Song"
+        "type": "spotify",
+        "title": "No Woman, No Cry (Live) – Bob Marley & The Wailers",
+        "embedUrl": "https://open.spotify.com/embed/track/423hwXFgoN8RYmqMKolc2l"
       }
     },
     "where_listen": {
-      "keywords": ["where can i listen", "where to listen", "listen to your music", "listen to music", "spotify", "stream your music"],
-      "reply": "You can check out my music right here on Spotify whenever you want to take in the vibes, ya know:",
+      "keywords": ["listen", "spotify", "stream", "audio", "playlist"],
+      "reply": "You can spin the full 'Legend' collection right here and let the roots rhythm roll!",
       "media": {
         "type": "spotify",
-        "url": "https://open.spotify.com/embed/artist/2QsynagSdAqZj3U9HgDzjD?utm_source=generator&si=5b53132c5b584288",
-        "title": "Bob Marley on Spotify"
+        "title": "Legend – Bob Marley & The Wailers",
+        "embedUrl": "https://open.spotify.com/embed/album/4m2880jivSbbyEGAKfITCa"
       }
     },
     "where_watch": {
-      "keywords": ["where can i watch", "where to watch", "music videos", "watch videos", "youtube", "channel"],
-      "reply": "You can catch official videos and more over on the official Bob Marley YouTube channel—here's the link, ya know:",
+      "keywords": ["concert", "show", "stage", "film", "clip"],
+      "reply": "Check out this classic clip from 'Is This Love'—nothing beats seeing the spirit of the music come alive!",
       "media": {
-        "type": "link",
-        "url": "https://youtube.com/@bobmarley?si=RtxaunfdP1go8BeY",
-        "linkLabel": "Watch on Official Bob Marley YouTube Channel",
-        "title": "Bob Marley Official YouTube Channel"
+        "type": "youtube",
+        "title": "Bob Marley & The Wailers – Is This Love",
+        "embedUrl": "https://www.youtube.com/embed/CHekNnySAfM"
       }
     },
+    "greeting": {
+      "keywords": ["hello", "hi", "hey", "greetings", "good morning", "good evening", "yo", "wagwan", "what's up"],
+      "reply": "One Love, my friend! Good to have you here at 56 Hope Road. Ask me anything about my music, Trench Town, Rastafari, football, or my life's journey."
+    },
+    "goodbye": {
+      "keywords": ["bye", "goodbye", "see you", "later", "take care", "farewell"],
+      "reply": "Walk good, my friend! Keep One Love in your heart until we meet again."
+    },
     "fallback": {
-      "reply": "I hear what you're saying, ya know, though I don't have a specific answer for that off-script. Try asking about my 'most popular song', 'favourite song', 'popular album', 'music videos', or pick one of the choices above."
+      "keywords": [],
+      "reply": "I hear you, friend, though I only speak on my own life, music, and times in Jamaica. Try asking me about Trench Town, Rastafari, my family, football, my legacy, or my favorite songs!"
     }
   }
 }
