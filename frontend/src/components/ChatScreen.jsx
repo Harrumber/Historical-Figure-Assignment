@@ -1,6 +1,17 @@
+/**
+ * @module frontend/components/ChatScreen
+ * @description Active conversation interface displaying speech bubbles, rich media embeds, guided choice buttons, typed message input, and historical context.
+ */
+
 import { useEffect, useRef, useState } from "react";
 import "./ChatScreen.css";
 
+/**
+ * Renders an embedded Spotify player, YouTube video, external link, or image inside a chat bubble.
+ * @param {Object} props - Component props.
+ * @param {Object|null} props.media - Media descriptor object (`type`, `url`, `title`, `linkLabel`).
+ * @returns {JSX.Element|null}
+ */
 function MediaAttachment({ media }) {
   if (!media || !media.url) return null;
 
@@ -67,6 +78,22 @@ function MediaAttachment({ media }) {
   return null;
 }
 
+/**
+ * Renders the two-column desktop and collapsible mobile chat experience.
+ * @param {Object} props - Component props.
+ * @param {string} props.figureName - Display name of the historical figure.
+ * @param {Array<Object>} props.messages - Ordered list of user and figure chat messages.
+ * @param {Object} props.currentNode - Active dialogue node metadata and choices.
+ * @param {string[]} props.unlockedFacts - Historical facts unlocked during the session.
+ * @param {string|null} props.latestFact - Most recently unlocked fact for highlight animation.
+ * @param {boolean} props.isTyping - Whether the typing indicator is currently active.
+ * @param {boolean} props.serverOnline - Live backend health status.
+ * @param {boolean} [props.animationsEnabled=true] - Whether smooth scrolling and animations are enabled.
+ * @param {function(Object, number): void} props.onSelectChoice - Handler for guided choice selection.
+ * @param {function(string): void} props.onSendMessage - Handler for submitting typed messages.
+ * @param {function(): void} props.onRestart - Handler to reset the conversation.
+ * @returns {JSX.Element}
+ */
 export default function ChatScreen({
   figureName,
   messages,
@@ -90,6 +117,11 @@ export default function ChatScreen({
     });
   }, [messages, isTyping, animationsEnabled]);
 
+  /**
+   * Submits the typed message input and clears the draft field.
+   * @param {React.FormEvent<HTMLFormElement>} e - Form submit event.
+   * @returns {void}
+   */
   function handleFormSubmit(e) {
     e.preventDefault();
     if (!draft.trim() || isTyping) return;
@@ -121,7 +153,6 @@ export default function ChatScreen({
           </button>
         </div>
 
-        {/* Mobile-only collapsible Historical Context drawer toggle */}
         <div className="mobile-drawer-bar">
           <button
             type="button"

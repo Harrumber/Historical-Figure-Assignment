@@ -1,3 +1,8 @@
+/**
+ * @module backend/routes/conversation
+ * @description Express router handling historical figure profile retrieval, branching dialogue node traversal, and deterministic keyword intent matching.
+ */
+
 import { Router } from "express";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,11 +13,20 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const dataPath = path.join(__dirname, "../data/bobMarleyDialogue.json");
 
+/**
+ * Reads and parses the structured Bob Marley dialogue JSON file from disk.
+ * @returns {Object} Parsed dialogue dataset containing `profile`, `nodes`, and `intents`.
+ */
 function loadDialogueData() {
   const raw = fs.readFileSync(dataPath, "utf-8");
   return JSON.parse(raw);
 }
 
+/**
+ * Normalizes user text to lowercase alphanumeric words for deterministic keyword matching.
+ * @param {string} input - Raw text entered by the user.
+ * @returns {string} Cleaned, trimmed lowercase string.
+ */
 function normalizeText(input) {
   return input
     .toLowerCase()
@@ -21,6 +35,12 @@ function normalizeText(input) {
     .trim();
 }
 
+/**
+ * Checks whether a normalized keyword or phrase appears as whole word(s) inside normalized user input.
+ * @param {string} normalizedText - Normalized user message.
+ * @param {string} keyword - Keyword or phrase to test.
+ * @returns {boolean} True if the keyword matches on word boundaries.
+ */
 function matchesKeyword(normalizedText, keyword) {
   const normalizedKeyword = normalizeText(keyword);
   if (!normalizedKeyword) return false;
@@ -29,6 +49,12 @@ function matchesKeyword(normalizedText, keyword) {
   return pattern.test(normalizedText);
 }
 
+/**
+ * Resolves a typed message to a deterministic intent reply and optional media attachment.
+ * @param {string} messageText - User's typed message.
+ * @param {Object} intents - Intent definitions loaded from `bobMarleyDialogue.json`.
+ * @returns {{intent: string, reply: string, media: Object|null}} Matched intent payload or fallback response.
+ */
 function resolveIntent(messageText, intents) {
   if (!intents) {
     return {
@@ -40,7 +66,6 @@ function resolveIntent(messageText, intents) {
 
   const normalized = normalizeText(messageText);
 
-  // Order matters so more specific multi-word phrases are checked before broad words
   const orderedKeys = [
     "user_feeling_good",
     "user_feeling_bad",

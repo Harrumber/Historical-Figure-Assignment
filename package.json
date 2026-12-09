@@ -1,0 +1,12 @@
+{
+  "name": "historical-figure-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bournemouth University Software Engineering Group Assignment — Bob Marley Interactive Experience",
+  "scripts": {
+    "docs": "jsdoc -c jsdoc.json"
+  },
+  "devDependencies": {
+    "jsdoc": "^4.0.4"
+  }
+}
