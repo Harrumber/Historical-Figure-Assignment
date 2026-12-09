@@ -1,3 +1,8 @@
+/**
+ * @module backend/server
+ * @description Express server entry point configuring CORS, JSON parsing, static files, health checks, and conversation API routes.
+ */
+
 import express from "express";
 import cors from "cors";
 import path from "node:path";

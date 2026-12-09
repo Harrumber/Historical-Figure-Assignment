@@ -1,9 +1,20 @@
+/**
+ * @module frontend/App
+ * @description Root React component managing conversation state, backend API communication, response pacing, unlocked historical facts, and modals.
+ */
+
 import { useEffect, useState } from "react";
 import IntroScreen from "./components/IntroScreen";
 import ChatScreen from "./components/ChatScreen";
 import { HowItWorksModal, SettingsModal } from "./components/InfoModals";
 import "./App.css";
 
+/**
+ * Appends a historical fact to the list only if it has not already been unlocked.
+ * @param {string[]} prevFacts - Existing unlocked facts.
+ * @param {string|null|undefined} newFact - Newly encountered historical fact.
+ * @returns {string[]} Updated deduplicated array of facts.
+ */
 function appendFactUnique(prevFacts, newFact) {
   if (!newFact || prevFacts.includes(newFact)) {
     return prevFacts;
@@ -11,6 +22,11 @@ function appendFactUnique(prevFacts, newFact) {
   return [...prevFacts, newFact];
 }
 
+/**
+ * Formats a button prompt label into natural first-person chat bubble text.
+ * @param {string} label - Choice button label (e.g., "Ask how The Wailers' sound evolved...").
+ * @returns {string} Cleaned conversational message for the user's speech bubble.
+ */
 function formatChoiceAsBubbleText(label) {
   const cleaned = label
     .replace(/^ask\s+(about\s+|how\s+|what\s+|why\s+)?/i, "")
@@ -21,6 +37,10 @@ function formatChoiceAsBubbleText(label) {
   return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
 }
 
+/**
+ * Main application shell coordinating the intro screen, active chat screen, and navigation modals.
+ * @returns {JSX.Element} Rendered interactive historical figure application.
+ */
 export default function App() {
   const [profile, setProfile] = useState(null);
   const [currentNode, setCurrentNode] = useState(null);
@@ -76,11 +96,21 @@ export default function App() {
     return () => clearInterval(interval);
   }, []);
 
+  /**
+   * Delays execution for realistic typing pacing when enabled in user settings.
+   * @param {number} ms - Duration in milliseconds.
+   * @returns {Promise<void>} Resolves after the delay (or immediately if pacing is disabled).
+   */
   function pause(ms) {
     if (!settings.typingPacing) return Promise.resolve();
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
+  /**
+   * Starts a conversation path from the selected topic ID.
+   * @param {string} topicId - Starting dialogue node identifier.
+   * @returns {Promise<void>}
+   */
   async function handleStart(topicId) {
     try {
       setLoading(true);
@@ -121,6 +151,12 @@ export default function App() {
     }
   }
 
+  /**
+   * Advances the branching conversation when the user clicks a predefined response option.
+   * @param {{label: string, nextId: string}} choice - Selected choice object.
+   * @param {number} choiceIndex - Zero-based index of the choice in the current node.
+   * @returns {Promise<void>}
+   */
   async function handleSelectChoice(choice, choiceIndex) {
     if (!currentNode || isTyping) return;
 
@@ -170,6 +206,11 @@ export default function App() {
     }
   }
 
+  /**
+   * Sends a free-typed message to the deterministic intent endpoint and appends the response.
+   * @param {string} text - User message typed into the composer input.
+   * @returns {Promise<void>}
+   */
   async function handleSendMessage(text) {
     const trimmed = text.trim();
     if (!trimmed || isTyping) return;
@@ -209,6 +250,10 @@ export default function App() {
     }
   }
 
+  /**
+   * Resets conversation state and returns the user to the topic selection intro screen.
+   * @returns {void}
+   */
   function handleRestart() {
     setCurrentNode(null);
     setMessages([]);

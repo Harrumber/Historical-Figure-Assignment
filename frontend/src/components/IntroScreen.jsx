@@ -1,9 +1,26 @@
+/**
+ * @module frontend/components/IntroScreen
+ * @description Introduction screen displaying Bob Marley's biography and starting conversation topics.
+ */
+
 import { useState } from "react";
 import "./IntroScreen.css";
 
+/**
+ * Renders the historical figure profile card and topic selection form.
+ * @param {Object} props - Component props.
+ * @param {Object} props.profile - Historical figure metadata and starting topics.
+ * @param {function(string): void} props.onStart - Callback invoked with the selected topic ID.
+ * @returns {JSX.Element}
+ */
 export default function IntroScreen({ profile, onStart }) {
   const [selectedTopic, setSelectedTopic] = useState(profile.topics[0]?.id || "");
 
+  /**
+   * Handles topic form submission and launches the selected conversation node.
+   * @param {React.FormEvent<HTMLFormElement>} e - Form submit event.
+   * @returns {void}
+   */
   function handleSubmit(e) {
     e.preventDefault();
     if (!selectedTopic) return;
