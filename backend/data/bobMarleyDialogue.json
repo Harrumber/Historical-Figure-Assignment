@@ -23,6 +23,16 @@
     ]
   },
   "nodes": {
+
+    "open_chat": {
+      "id": "open_chat",
+      "era": "Late 1970s · Kingston, Jamaica",
+      "location": "56 Hope Road, Kingston",
+      "text": "Greetings, friend! Peace, love, and good vibrations to you, ya know? Pull up a chair here at Hope Road. We don't need any set path today—ask me about my songs, albums, or music videos, or just tell me what's on your mind.",
+      "factUnlocked": null,
+      "choices": []
+    },
+    
     "trench_town": {
       "id": "trench_town",
       "era": "1960s · Kingston, Jamaica",

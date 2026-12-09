@@ -67,6 +67,19 @@ export default function IntroScreen({ profile, onStart }) {
           ))}
         </div>
 
+        <div className="intro-actions">
+          <button type="submit" className="primary-btn">
+            Start Topic Conversation
+          </button>
+          <button
+            type="button"
+            className="secondary-start-btn"
+            onClick={() => onStart("open_chat")}
+          >
+            Just Say Hello (No Topic)
+          </button>
+        </div>
+
         <button type="submit" className="primary-btn">
           Start Conversation
         </button>

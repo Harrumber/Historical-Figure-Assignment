@@ -122,3 +122,26 @@
     align-items: flex-start;
   }
 }
+
+.intro-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.secondary-start-btn {
+  width: 100%;
+  padding: 11px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1b5e20;
+  background: #f2f8f3;
+  border: 2px solid #1b5e20;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.secondary-start-btn:hover {
+  background: #e2efe5;
+}
