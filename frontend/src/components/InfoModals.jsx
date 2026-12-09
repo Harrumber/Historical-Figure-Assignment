@@ -50,24 +50,24 @@ export function HowItWorksModal({ isOpen, onClose }) {
           <p>
             <strong>Voices of History</strong> lets you explore the life, music, and
             philosophy of <strong>Bob Marley (1945–1981)</strong> through curated,
-            historically grounded conversations[span_19](start_span)[span_19](end_span).
+            historically grounded conversations.
           </p>
 
           <ul className="how-list">
             <li>
               <strong>1. Guided Story Paths:</strong> Choose a starting topic and click
               response buttons to move through key moments in Kingston, London, and
-              beyond[span_20](start_span)[span_20](end_span).
+              beyond.
             </li>
             <li>
               <strong>2. Deterministic Responses (No Generative AI):</strong> Every
               reply and historical fact comes from structured JSON data and rule-based
-              matching—ensuring historical accuracy and predictable flow[span_21](start_span)[span_21](end_span).
+              matching—ensuring historical accuracy and predictable flow.
             </li>
             <li>
               <strong>3. Interactive Chat Box:</strong> Type greetings, share how
               you&apos;re feeling, or ask for Bob&apos;s most popular songs, albums, and
-              live videos[span_22](start_span)[span_22](end_span).
+              live videos.
             </li>
             <li>
               <strong>4. Unlocked Historical Facts:</strong> As you explore each stage,
