@@ -1,3 +1,33 @@
+.chat-page-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.chat-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+.chat-stage .chat-layout {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .chat-stage {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
 .chat-layout {
   display: grid;
   grid-template-columns: 2fr 1fr;
