@@ -5,6 +5,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import "./ChatScreen.css";
+import PixelBeachBackground from "./PixelBeachBackground";
+import BobMarleySprite from "./BobMarleySprite";
 
 /**
  * Renders an embedded Spotify player, YouTube video, external link, or image inside a chat bubble.
@@ -130,178 +132,186 @@ export default function ChatScreen({
   }
 
   return (
-    <div className="chat-layout">
-      <section className="chat-main" aria-label="Conversation">
-        <div className="chat-topbar">
-          <div>
-            <div className="figure-heading-row">
-              <h2>Conversing with {figureName}</h2>
-              <span
-                className={`status-pill ${serverOnline ? "online" : "offline"}`}
-                aria-live="polite"
-              >
-                <span className="status-dot" />
-                {serverOnline ? "Online" : "Offline"}
-              </span>
-            </div>
-            <span className="node-meta">
-              {currentNode.era} · {currentNode.location}
-            </span>
-          </div>
-          <button type="button" className="secondary-btn" onClick={onRestart}>
-            Restart
-          </button>
-        </div>
+    <div className="chat-page-wrapper">
+      <PixelBeachBackground />
 
-        <div className="mobile-drawer-bar">
-          <button
-            type="button"
-            className="mobile-drawer-toggle"
-            aria-expanded={mobileDrawerOpen}
-            aria-controls="historical-context-panel"
-            onClick={() => setMobileDrawerOpen((prev) => !prev)}
-          >
-            <span>
-              View Historical Context &amp; Facts ({unlockedFacts.length})
-            </span>
-            <span aria-hidden="true">{mobileDrawerOpen ? "▲" : "▼"}</span>
-          </button>
-        </div>
+      <div className="chat-stage">
+        <BobMarleySprite isThinking={isTyping} />
 
-        <div className="message-feed">
-          {messages.map((msg, index) => (
-            <div
-              key={index}
-              className={`message-bubble bubble-enter ${
-                msg.sender === "user" ? "user-msg" : "figure-msg"
-              }`}
-            >
-              <span className="sender-label">
-                {msg.sender === "user" ? "You" : figureName}
-              </span>
-              <p>{msg.text}</p>
-              {msg.sender === "figure" && <MediaAttachment media={msg.media} />}
-            </div>
-          ))}
-
-          {isTyping && (
-            <div
-              className="message-bubble figure-msg typing-bubble bubble-enter"
-              aria-label={`${figureName} is typing`}
-            >
-              <span className="sender-label">{figureName} is typing</span>
-              <div className="typing-dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-            </div>
-          )}
-
-          <div ref={feedEndRef} />
-        </div>
-
-        <div className="choices-panel">
-          {!currentNode.isEnding ? (
-            currentNode.choices?.length > 0 ? (
-              <>
-                <h3>
-                  {isTyping ? `${figureName} is responding...` : "Choose your response:"}
-                </h3>
-                <div className="choice-buttons">
-                  {currentNode.choices.map((choice, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      className="choice-btn"
-                      disabled={isTyping}
-                      onClick={() => onSelectChoice(choice, idx)}
-                    >
-                      {choice.label}
-                    </button>
-                  ))}
+        <div className="chat-layout">
+          <section className="chat-main" aria-label="Conversation">
+            <div className="chat-topbar">
+              <div>
+                <div className="figure-heading-row">
+                  <h2>Conversing with {figureName}</h2>
+                  <span
+                    className={`status-pill ${serverOnline ? "online" : "offline"}`}
+                    aria-live="polite"
+                  >
+                    <span className="status-dot" />
+                    {serverOnline ? "Online" : "Offline"}
+                  </span>
                 </div>
-              </>
-            ) : (
-              <p className="node-meta">
-                Open conversation mode — use the message box below to chat with {figureName}, or click <strong>Restart</strong> to pick a guided story path.
-              </p>
-            )
-          ) : (
-            !isTyping && (
-              <div className="ending-box bubble-enter">
-                <h3>Conversation Path Complete</h3>
-                <p>
-                  You uncovered {unlockedFacts.length} historical insight
-                  {unlockedFacts.length === 1 ? "" : "s"} in this session.
-                </p>
-                <button type="button" className="primary-btn" onClick={onRestart}>
-                  Explore Another Topic
-                </button>
+                <span className="node-meta">
+                  {currentNode.era} · {currentNode.location}
+                </span>
               </div>
-            )
-          )}
-
-          <form className="composer-form" onSubmit={handleFormSubmit}>
-            <div className="composer-row">
-              <input
-                type="text"
-                className="composer-input"
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                placeholder={`Say hi to ${figureName}, ask for a song or video...`}
-                aria-label="Type a message"
-                maxLength={300}
-                disabled={isTyping}
-              />
-              <button
-                type="submit"
-                className="send-btn"
-                disabled={isTyping || !draft.trim()}
-              >
-                Send
+              <button type="button" className="secondary-btn" onClick={onRestart}>
+                Restart
               </button>
             </div>
-            <span className="composer-hint">
-              Try &ldquo;how are you&rdquo;, &ldquo;im good&rdquo;, &ldquo;im bad&rdquo;, &ldquo;most popular song&rdquo;, &ldquo;favourite song&rdquo;, or &ldquo;music videos&rdquo;.
-            </span>
-          </form>
-        </div>
-      </section>
 
-      <aside
-        id="historical-context-panel"
-        className={`context-sidebar ${mobileDrawerOpen ? "drawer-open" : ""}`}
-        aria-label="Historical Context"
-      >
-        <h3>Historical Context</h3>
-        <div className="context-card">
-          <p>
-            <strong>Era:</strong> {currentNode.era}
-          </p>
-          <p>
-            <strong>Setting:</strong> {currentNode.location}
-          </p>
-        </div>
-
-        <h3>Unlocked Facts ({unlockedFacts.length})</h3>
-        {unlockedFacts.length > 0 ? (
-          <ul className="facts-list">
-            {unlockedFacts.map((fact, idx) => (
-              <li
-                key={idx}
-                className={fact === latestFact ? "fact-card fact-new" : "fact-card"}
+            <div className="mobile-drawer-bar">
+              <button
+                type="button"
+                className="mobile-drawer-toggle"
+                aria-expanded={mobileDrawerOpen}
+                aria-controls="historical-context-panel"
+                onClick={() => setMobileDrawerOpen((prev) => !prev)}
               >
-                {fact}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="node-meta">
-            No historical facts unlocked yet. Start a guided topic path via Restart to uncover milestones.
-          </p>
-        )}
-      </aside>
+                <span>
+                  View Historical Context &amp; Facts ({unlockedFacts.length})
+                </span>
+                <span aria-hidden="true">{mobileDrawerOpen ? "▲" : "▼"}</span>
+              </button>
+            </div>
+
+            <div className="message-feed">
+              {messages.map((msg, index) => (
+                <div
+                  key={index}
+                  className={`message-bubble bubble-enter ${
+                    msg.sender === "user" ? "user-msg" : "figure-msg"
+                  }`}
+                >
+                  <span className="sender-label">
+                    {msg.sender === "user" ? "You" : figureName}
+                  </span>
+                  <p>{msg.text}</p>
+                  {msg.sender === "figure" && <MediaAttachment media={msg.media} />}
+                </div>
+              ))}
+
+              {isTyping && (
+                <div
+                  className="message-bubble figure-msg typing-bubble bubble-enter"
+                  aria-label={`${figureName} is typing`}
+                >
+                  <span className="sender-label">{figureName} is typing</span>
+                  <div className="typing-dots" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                </div>
+              )}
+
+              <div ref={feedEndRef} />
+            </div>
+
+            <div className="choices-panel">
+              {!currentNode.isEnding ? (
+                currentNode.choices?.length > 0 ? (
+                  <>
+                    <h3>
+                      {isTyping ? `${figureName} is responding...` : "Choose your response:"}
+                    </h3>
+                    <div className="choice-buttons">
+                      {currentNode.choices.map((choice, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          className="choice-btn"
+                          disabled={isTyping}
+                          onClick={() => onSelectChoice(choice, idx)}
+                        >
+                          {choice.label}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <p className="node-meta">
+                    Open conversation mode — use the message box below to chat with {figureName}, or click <strong>Restart</strong> to pick a guided story path.
+                  </p>
+                )
+              ) : (
+                !isTyping && (
+                  <div className="ending-box bubble-enter">
+                    <h3>Conversation Path Complete</h3>
+                    <p>
+                      You uncovered {unlockedFacts.length} historical insight
+                      {unlockedFacts.length === 1 ? "" : "s"} in this session.
+                    </p>
+                    <button type="button" className="primary-btn" onClick={onRestart}>
+                      Explore Another Topic
+                    </button>
+                  </div>
+                )
+              )}
+
+              <form className="composer-form" onSubmit={handleFormSubmit}>
+                <div className="composer-row">
+                  <input
+                    type="text"
+                    className="composer-input"
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                    placeholder={`Say hi to ${figureName}, ask for a song or video...`}
+                    aria-label="Type a message"
+                    maxLength={300}
+                    disabled={isTyping}
+                  />
+                  <button
+                    type="submit"
+                    className="send-btn"
+                    disabled={isTyping || !draft.trim()}
+                  >
+                    Send
+                  </button>
+                </div>
+                <span className="composer-hint">
+                  Try asking about &ldquo;Trench Town&rdquo;, &ldquo;Rastafari&rdquo;, &ldquo;family&rdquo;, &ldquo;football&rdquo;, &ldquo;legacy&rdquo;, or &ldquo;most popular song&rdquo;.
+                </span>
+              </form>
+            </div>
+          </section>
+
+          <aside
+            id="historical-context-panel"
+            className={`context-sidebar ${mobileDrawerOpen ? "drawer-open" : ""}`}
+            aria-label="Historical Context"
+          >
+            <h3>Historical Context</h3>
+            <div className="context-card">
+              <p>
+                <strong>Era:</strong> {currentNode.era}
+              </p>
+              <p>
+                <strong>Setting:</strong> {currentNode.location}
+              </p>
+            </div>
+
+            <h3>Unlocked Facts ({unlockedFacts.length})</h3>
+            {unlockedFacts.length > 0 ? (
+              <ul className="facts-list">
+                {unlockedFacts.map((fact, idx) => (
+                  <li
+                    key={idx}
+                    className={fact === latestFact ? "fact-card fact-new" : "fact-card"}
+                  >
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="node-meta">
+                No historical facts unlocked yet. Start a guided topic path via Restart to uncover milestones.
+              </p>
+            )}
+          </aside>
+        </div>
+      </div>
     </div>
   );
 }

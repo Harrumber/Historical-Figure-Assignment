@@ -1,23 +1,59 @@
 /**
  * @module frontend/components/IntroScreen
- * @description Introduction screen displaying Bob Marley's biography and starting conversation topics.
+ * @description Landing screen introducing the historical figure and allowing the user to start either a guided topic path or an open-ended chat.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./IntroScreen.css";
+import PixelBeachBackground from "./PixelBeachBackground";
+import BobMarleySprite from "./BobMarleySprite";
 
 /**
- * Renders the historical figure profile card and topic selection form.
+ * Renders the welcome screen with the pixel beach backdrop, Bob Marley sprite,
+ * topic selection form, and open-chat start option.
+ *
  * @param {Object} props - Component props.
- * @param {Object} props.profile - Historical figure metadata and starting topics.
- * @param {function(string): void} props.onStart - Callback invoked with the selected topic ID.
+ * @param {Object} [props.figure] - Historical figure metadata (`name`, `years`, `title`, `era`, `bio`).
+ * @param {Array<Object>} [props.topics] - Available guided conversation topics (`id`, `label`, `description`).
+ * @param {Object} [props.profile] - Optional combined profile payload (`{ figure, topics }`).
+ * @param {boolean} [props.serverOnline=true] - Live backend health status.
+ * @param {function(string): void} props.onStart - Starts a conversation with the chosen topic ID or `"open_chat"`.
+ * @param {function(): void} [props.onOpenAbout] - Optional handler to open the About modal.
+ * @param {function(): void} [props.onOpenSettings] - Optional handler to open the Settings modal.
  * @returns {JSX.Element}
  */
-export default function IntroScreen({ profile, onStart }) {
-  const [selectedTopic, setSelectedTopic] = useState(profile.topics[0]?.id || "");
+export default function IntroScreen({
+  figure,
+  topics,
+  profile,
+  serverOnline = true,
+  onStart,
+  onOpenAbout,
+  onOpenSettings
+}) {
+  const figureData = figure || profile?.figure || {
+    name: "Bob Marley",
+    years: "1945 – 1981",
+    title: "Reggae Pioneer & Cultural Icon",
+    era: "1960s–1980s · Kingston, Jamaica",
+    bio: "Robert Nesta Marley brought Jamaican reggae music and messages of unity, peace, and spiritual liberation to audiences around the globe."
+  };
+
+  const topicList = topics || profile?.topics || [];
+  const [selectedTopic, setSelectedTopic] = useState(
+    topicList[0]?.id || "music_roots"
+  );
+
+  useEffect(() => {
+    if (topicList.length > 0 && !topicList.some((t) => t.id === selectedTopic)) {
+      setSelectedTopic(topicList[0].id);
+    }
+  }, [topicList, selectedTopic]);
+
+  const activeTopicObj = topicList.find((t) => t.id === selectedTopic);
 
   /**
-   * Handles topic form submission and launches the selected conversation node.
+   * Starts a guided conversation using the currently selected topic.
    * @param {React.FormEvent<HTMLFormElement>} e - Form submit event.
    * @returns {void}
    */
@@ -28,62 +64,88 @@ export default function IntroScreen({ profile, onStart }) {
   }
 
   return (
-    <section className="intro-card">
-      <div className="intro-header">
-        <div className="portrait-placeholder" aria-hidden="true">
-          BM
-        </div>
-        <div>
-          <span className="era-badge">{profile.years}</span>
-          <h2>{profile.name}</h2>
-          <p className="tagline">{profile.tagline}</p>
-        </div>
-      </div>
+    <div className="intro-page-wrapper">
+      <PixelBeachBackground />
 
-      <p className="intro-bio">{profile.intro}</p>
+      <div className="intro-stage">
+        <BobMarleySprite isThinking={false} />
 
-      <form onSubmit={handleSubmit} className="topic-form">
-        <h3>Choose a Starting Topic</h3>
-        <div className="topic-list">
-          {profile.topics.map((topic) => (
-            <label
-              key={topic.id}
-              className={`topic-option ${
-                selectedTopic === topic.id ? "selected" : ""
-              }`}
-            >
-              <input
-                type="radio"
-                name="topic"
-                value={topic.id}
-                checked={selectedTopic === topic.id}
-                onChange={() => setSelectedTopic(topic.id)}
-              />
-              <div>
-                <strong>{topic.title}</strong>
-                <p>{topic.description}</p>
-              </div>
+        <section className="intro-card" aria-label="Welcome">
+          <div className="intro-topbar">
+            <span className="intro-eyebrow">Voices of History</span>
+            <div className="intro-topbar-actions">
+              <span
+                className={`status-pill ${serverOnline ? "online" : "offline"}`}
+                aria-live="polite"
+              >
+                <span className="status-dot" />
+                {serverOnline ? "Online" : "Offline"}
+              </span>
+              {onOpenAbout && (
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={onOpenAbout}
+                >
+                  About
+                </button>
+              )}
+              {onOpenSettings && (
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={onOpenSettings}
+                >
+                  Settings
+                </button>
+              )}
+            </div>
+          </div>
+
+          <header className="intro-header">
+            <h1>{figureData.name}</h1>
+            <p className="intro-subtitle">
+              {figureData.years} · {figureData.title}
+            </p>
+            <p className="intro-bio">{figureData.bio}</p>
+          </header>
+
+          <form className="intro-form" onSubmit={handleSubmit}>
+            <label htmlFor="topic-select" className="topic-label">
+              Choose a Historical Topic
             </label>
-          ))}
-        </div>
+<select
+              id="topic-select"
+              className="topic-select"
+              value={selectedTopic}
+              onChange={(e) => setSelectedTopic(e.target.value)}
+            >
+              {topicList.map((topic) => (
+                <option key={topic.id} value={topic.id}>
+                  {topic.title || topic.label}
+                </option>
+              ))}
+            </select>
 
-        <div className="intro-actions">
-          <button type="submit" className="primary-btn">
-            Start Topic Conversation
-          </button>
-          <button
-            type="button"
-            className="secondary-start-btn"
-            onClick={() => onStart("open_chat")}
-          >
-            Just Say Hello (No Topic)
-          </button>
-        </div>
+            {activeTopicObj?.description && (
+              <p className="topic-description">{activeTopicObj.description}</p>
+            )}
 
-        <button type="submit" className="primary-btn">
-          Start Conversation
-        </button>
-      </form>
-    </section>
+            <div className="intro-actions">
+              <button type="submit" className="primary-btn">
+                Start Topic Conversation
+              </button>
+              <button
+                type="button"
+                className="secondary-start-btn"
+                onClick={() => onStart("open_chat")}
+              >
+                Just Say Hello (No Topic)
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
   );
 }

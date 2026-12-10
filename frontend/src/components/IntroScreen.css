@@ -1,3 +1,69 @@
+.intro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.topic-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1f2937;
+}
+
+.topic-select {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 0.95rem;
+  color: #111827;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.topic-select:focus {
+  outline: none;
+  border-color: #1b5e20;
+  box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.15);
+}
+
+.intro-page-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.intro-stage .intro-card {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+}
+
+@media (max-width: 860px) {
+  .intro-stage {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+
 .intro-card {
   background: #ffffff;
   border: 1px solid #d9e0dc;
