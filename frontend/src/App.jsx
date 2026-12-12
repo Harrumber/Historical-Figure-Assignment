@@ -14,12 +14,13 @@ const SETTINGS_STORAGE_KEY = "voicesOfHistory.settings";
 const DEFAULT_SETTINGS = {
   typingPacing: true,
   animations: true,
-  textSize: "normal" // "normal" | "large"
+  textSize: "normal", // "normal" | "large"
+  theme: "default" // "default" | "inverted"
 };
 
 /**
  * Loads saved user settings from localStorage, falling back to defaults.
- * @returns {{typingPacing: boolean, animations: boolean, textSize: "normal"|"large"}} Initial settings.
+ * @returns {{typingPacing: boolean, animations: boolean, textSize: "normal"|"large", theme: "default"|"inverted"}} Initial settings.
  */
 function loadSettings() {
   try {
@@ -27,6 +28,7 @@ function loadSettings() {
     if (saved && typeof saved === "object") {
       const merged = { ...DEFAULT_SETTINGS, ...saved };
       if (merged.textSize !== "large") merged.textSize = "normal";
+      if (merged.theme !== "inverted") merged.theme = "default";
       return merged;
     }
   } catch {
@@ -86,6 +88,7 @@ export default function App() {
   // and remember the choice between visits.
   useEffect(() => {
     document.documentElement.dataset.textSize = settings.textSize;
+    document.documentElement.dataset.theme = settings.theme;
     try {
       localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
     } catch {

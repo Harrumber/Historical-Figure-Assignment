@@ -2,6 +2,64 @@
   box-sizing: border-box;
 }
 
+/* Colour themes. Every surface/text colour in the site comes from these
+   variables. The "inverted" theme swaps the white backgrounds and dark text. */
+:root {
+  --page-bg: #f3f6f4;
+  --surface: #ffffff;
+  --surface-alt: #f9fafb;
+  --surface-soft: #f3f4f6;
+  --surface-hover: #e5e7eb;
+  --text: #1c2620;
+  --text-muted: #4b5563;
+  --border: #e5e7eb;
+  --border-strong: #cbd5e1;
+  --tint: #f2f8f3;
+  --tint-hover: #e2efe5;
+  --tint-border: #c7decb;
+  --accent-text: #1b5e20;
+  --accent-border: #1b5e20;
+  --link: #14532d;
+  --hover-bg: #fef9c3;
+  --highlight: #fef08a;
+  --user-bg: #1f2937;
+  --user-text: #ffffff;
+  --online-bg: #dcfce7;
+  --online-text: #166534;
+  --error-bg: #fef2f2;
+  --error-text: #991b1b;
+  --error-border: #fecaca;
+  color-scheme: light;
+}
+
+html[data-theme="inverted"] {
+  --page-bg: #f3f6f4; /* page background never changes with the theme */
+  --surface: #000000;
+  --surface-alt: #121212;
+  --surface-soft: #1c1c1c;
+  --surface-hover: #2a2a2a;
+  --text: #ffffff;
+  --text-muted: #d1d5db;
+  --border: #4b5563;
+  --border-strong: #9ca3af;
+  --tint: #0f2415;
+  --tint-hover: #17361f;
+  --tint-border: #3f7a4c;
+  --accent-text: #86efac;
+  --accent-border: #86efac;
+  --link: #86efac;
+  --hover-bg: #3a3000;
+  --highlight: #5a4a00;
+  --user-bg: #ffffff;
+  --user-text: #000000;
+  --online-bg: #0f3a1d;
+  --online-text: #86efac;
+  --error-bg: #3b0d0d;
+  --error-text: #fecaca;
+  --error-border: #b91c1c;
+  color-scheme: dark;
+}
+
 /* Text size setting: all sizes in the site are rem-based, so changing the
    root size scales everything. "normal" keeps the browser default (16px). */
 html[data-text-size="large"] {
@@ -16,8 +74,8 @@ body,
 body {
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: #f3f6f4;
-  color: #1c2620;
+  background: var(--page-bg);
+  color: var(--text);
 }
 
 .app-shell {
@@ -98,9 +156,9 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  background-color: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
   border-radius: 10px;
   padding: 0.85rem 1rem;
   margin-bottom: 1.25rem;
@@ -113,13 +171,18 @@ body {
 .secondary-btn {
   padding: 0.5rem 0.9rem;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background-color: #ffffff;
-  color: #1f2937;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text);
   font-weight: 600;
   cursor: pointer;
 }
 
 .secondary-btn:hover {
-  background-color: #f3f4f6;
+  background-color: var(--surface-soft);
+}
+
+/* Text sitting directly on the (unchanged) page background keeps its original colour. */
+.app-content > p {
+  color: #1c2620;
 }
