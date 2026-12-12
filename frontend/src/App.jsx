@@ -73,6 +73,7 @@ export default function App() {
   const [profile, setProfile] = useState(null);
   const [currentNode, setCurrentNode] = useState(null);
   const [messages, setMessages] = useState([]);
+  const [followUpChoices, setFollowUpChoices] = useState([]);
   const [unlockedFacts, setUnlockedFacts] = useState([]);
   const [latestFact, setLatestFact] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -84,8 +85,6 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [settings, setSettings] = useState(loadSettings);
 
-  // Apply the text size to the <html> element so every rem-based size scales,
-  // and remember the choice between visits.
   useEffect(() => {
     document.documentElement.dataset.textSize = settings.textSize;
     document.documentElement.dataset.theme = settings.theme;
@@ -160,6 +159,7 @@ export default function App() {
 
       setCurrentNode(startNode);
       setMessages([]);
+      setFollowUpChoices([]);
       setUnlockedFacts([]);
       setLatestFact(null);
 
@@ -190,15 +190,24 @@ export default function App() {
 
   /**
    * Advances the branching conversation when the user clicks a predefined response option.
-   * @param {{label: string, nextId: string}} choice - Selected choice object.
+   * @param {{label: string, nextId?: string, message?: string}} choice - Selected choice object.
    * @param {number} choiceIndex - Zero-based index of the choice in the current node.
    * @returns {Promise<void>}
    */
   async function handleSelectChoice(choice, choiceIndex) {
     if (!currentNode || isTyping) return;
 
+    // If this is a dynamic intent follow-up choice (e.g., picking first/final/popular album),
+    // route it through the message intent handler.
+    if (choice.message) {
+      setFollowUpChoices([]);
+      await handleSendMessage(choice.message);
+      return;
+    }
+
     const spokenText = formatChoiceAsBubbleText(choice.label);
     setMessages((prev) => [...prev, { sender: "user", text: spokenText }]);
+    setFollowUpChoices([]);
     setIsTyping(true);
     setError(null);
 
@@ -253,6 +262,7 @@ export default function App() {
     if (!trimmed || isTyping) return;
 
     setMessages((prev) => [...prev, { sender: "user", text: trimmed }]);
+    setFollowUpChoices([]);
     setIsTyping(true);
     setError(null);
 
@@ -281,6 +291,10 @@ export default function App() {
         }
       ]);
 
+      if (Array.isArray(data.followUpChoices) && data.followUpChoices.length > 0) {
+        setFollowUpChoices(data.followUpChoices);
+      }
+
       if (data.factUnlocked) {
         setUnlockedFacts((prev) => appendFactUnique(prev, data.factUnlocked));
         setLatestFact(data.factUnlocked);
@@ -299,6 +313,7 @@ export default function App() {
   function handleRestart() {
     setCurrentNode(null);
     setMessages([]);
+    setFollowUpChoices([]);
     setUnlockedFacts([]);
     setLatestFact(null);
     setIsTyping(false);
@@ -351,7 +366,11 @@ export default function App() {
         {loading && !profile && <p>Loading historical experience...</p>}
 
         {profile && !currentNode && (
-          <IntroScreen profile={profile} onStart={handleStart} />
+          <IntroScreen
+            profile={profile}
+            serverOnline={serverOnline}
+            onStart={handleStart}
+          />
         )}
 
         {profile && currentNode && (
@@ -359,6 +378,7 @@ export default function App() {
             figureName={profile.name}
             messages={messages}
             currentNode={currentNode}
+            followUpChoices={followUpChoices}
             unlockedFacts={unlockedFacts}
             latestFact={latestFact}
             isTyping={isTyping}
