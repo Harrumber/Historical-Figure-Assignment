@@ -8,23 +8,23 @@
 .topic-label {
   font-weight: 700;
   font-size: 0.95rem;
-  color: #1f2937;
+  color: var(--text);
 }
 
 .topic-select {
   width: 100%;
   padding: 11px 14px;
   font-size: 0.95rem;
-  color: #111827;
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
+  color: var(--text);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   cursor: pointer;
 }
 
 .topic-select:focus {
   outline: none;
-  border-color: #1b5e20;
+  border-color: var(--accent-border);
   box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.15);
 }
 
@@ -53,7 +53,7 @@
 .intro-stage .intro-card {
   flex: 1;
   min-width: 0;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 @media (max-width: 860px) {
@@ -65,8 +65,8 @@
 
 
 .intro-card {
-  background: #ffffff;
-  border: 1px solid #d9e0dc;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 28px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
@@ -97,8 +97,8 @@
   display: inline-block;
   font-size: 0.8rem;
   font-weight: 700;
-  background: #eef5f0;
-  color: #1b5e20;
+  background: var(--tint);
+  color: var(--accent-text);
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -110,13 +110,13 @@
 
 .tagline {
   margin: 0;
-  color: #4f5d55;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
 .intro-bio {
   line-height: 1.6;
-  color: #243029;
+  color: var(--text);
   margin-bottom: 22px;
 }
 
@@ -136,7 +136,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  border: 2px solid #dde4e0;
+  border: 2px solid var(--border);
   border-radius: 8px;
   padding: 12px 14px;
   cursor: pointer;
@@ -148,8 +148,8 @@
 }
 
 .topic-option.selected {
-  border-color: #1b5e20;
-  background: #f2f8f3;
+  border-color: var(--accent-border);
+  background: var(--tint);
 }
 
 .topic-option input {
@@ -159,7 +159,7 @@
 .topic-option p {
   margin: 4px 0 0;
   font-size: 0.9rem;
-  color: #4f5d55;
+  color: var(--text-muted);
 }
 
 .primary-btn {
@@ -200,14 +200,14 @@
   padding: 11px 18px;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #1b5e20;
-  background: #f2f8f3;
-  border: 2px solid #1b5e20;
+  color: var(--accent-text);
+  background: var(--tint);
+  border: 2px solid var(--accent-border);
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
 .secondary-start-btn:hover {
-  background: #e2efe5;
+  background: var(--tint-hover);
 }

@@ -90,7 +90,7 @@ export function HowItWorksModal({ isOpen, onClose }) {
  * Modal dialog allowing users to toggle typing pacing and UI animations.
  * @param {Object} props - Component props.
  * @param {boolean} props.isOpen - Whether the modal is visible.
- * @param {{typingPacing: boolean, animations: boolean, textSize: "normal"|"large"}} props.settings - Current user settings.
+ * @param {{typingPacing: boolean, animations: boolean, textSize: "normal"|"large", theme: "default"|"inverted"}} props.settings - Current user settings.
  * @param {function(Object): void} props.onUpdateSettings - State updater for settings.
  * @param {function(): void} props.onClose - Callback to close the modal.
  * @returns {JSX.Element|null}
@@ -152,6 +152,33 @@ export function SettingsModal({ isOpen, settings, onUpdateSettings, onClose }) {
                   onChange={() => onUpdateSettings({ ...settings, textSize: "large" })}
                 />
                 <span>Larger</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset className="setting-row text-size-setting">
+            <legend className="text-size-legend">Colour Theme</legend>
+            <p>Swap the white backgrounds and dark text to light text on dark backgrounds.</p>
+            <div className="text-size-options">
+              <label className="text-size-option">
+                <input
+                  type="radio"
+                  name="colour-theme"
+                  value="default"
+                  checked={settings.theme !== "inverted"}
+                  onChange={() => onUpdateSettings({ ...settings, theme: "default" })}
+                />
+                <span>Light (default)</span>
+              </label>
+              <label className="text-size-option">
+                <input
+                  type="radio"
+                  name="colour-theme"
+                  value="inverted"
+                  checked={settings.theme === "inverted"}
+                  onChange={() => onUpdateSettings({ ...settings, theme: "inverted" })}
+                />
+                <span>Inverted</span>
               </label>
             </div>
           </fieldset>
