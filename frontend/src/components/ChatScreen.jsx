@@ -11,20 +11,21 @@ import BobMarleySprite from "./BobMarleySprite";
 /**
  * Renders an embedded Spotify player, YouTube video, external link, or image inside a chat bubble.
  * @param {Object} props - Component props.
- * @param {Object|null} props.media - Media descriptor object (`type`, `url`, `title`, `linkLabel`).
+ * @param {Object|null} props.media - Media descriptor object (`type`, `url`, `embedUrl`, `title`, `linkLabel`, `height`).
  * @returns {JSX.Element|null}
  */
 function MediaAttachment({ media }) {
-  if (!media || !media.url) return null;
+  const mediaUrl = media?.url || media?.embedUrl;
+  if (!media || !mediaUrl) return null;
 
   if (media.type === "spotify") {
     return (
       <div className="media-card">
         <iframe
-          src={media.url}
+          src={mediaUrl}
           title={media.title || "Spotify player"}
           width="100%"
-          height="352"
+          height={media.height || 352}
           style={{ borderRadius: "12px" }}
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy"
@@ -33,14 +34,14 @@ function MediaAttachment({ media }) {
     );
   }
 
-  if (media.type === "video") {
+  if (media.type === "youtube" || media.type === "video") {
     return (
       <div className="media-card">
         <iframe
-          src={media.url}
+          src={mediaUrl}
           title={media.title || "YouTube video player"}
           width="100%"
-          height="240"
+          height={media.height || 240}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
@@ -54,7 +55,7 @@ function MediaAttachment({ media }) {
     return (
       <div className="media-card media-link-card">
         <a
-          href={media.url}
+          href={mediaUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="media-external-link"
@@ -69,7 +70,7 @@ function MediaAttachment({ media }) {
     return (
       <div className="media-card">
         <img
-          src={media.url}
+          src={mediaUrl}
           alt={media.title || "Historical image"}
           className="media-image"
         />
@@ -86,6 +87,7 @@ function MediaAttachment({ media }) {
  * @param {string} props.figureName - Display name of the historical figure.
  * @param {Array<Object>} props.messages - Ordered list of user and figure chat messages.
  * @param {Object} props.currentNode - Active dialogue node metadata and choices.
+ * @param {Array<Object>} [props.followUpChoices=[]] - Optional intent-triggered follow-up choice buttons.
  * @param {string[]} props.unlockedFacts - Historical facts unlocked during the session.
  * @param {string|null} props.latestFact - Most recently unlocked fact for highlight animation.
  * @param {boolean} props.isTyping - Whether the typing indicator is currently active.
@@ -100,6 +102,7 @@ export default function ChatScreen({
   figureName,
   messages,
   currentNode,
+  followUpChoices = [],
   unlockedFacts,
   latestFact,
   isTyping,
@@ -130,6 +133,9 @@ export default function ChatScreen({
     onSendMessage(draft);
     setDraft("");
   }
+
+  const activeChoices =
+    followUpChoices.length > 0 ? followUpChoices : currentNode.choices || [];
 
   return (
     <div className="chat-page-wrapper">
@@ -210,31 +216,29 @@ export default function ChatScreen({
             </div>
 
             <div className="choices-panel">
-              {!currentNode.isEnding ? (
-                currentNode.choices?.length > 0 ? (
-                  <>
-                    <h3>
-                      {isTyping ? `${figureName} is responding...` : "Choose your response:"}
-                    </h3>
-                    <div className="choice-buttons">
-                      {currentNode.choices.map((choice, idx) => (
-                        <button
-                          key={idx}
-                          type="button"
-                          className="choice-btn"
-                          disabled={isTyping}
-                          onClick={() => onSelectChoice(choice, idx)}
-                        >
-                          {choice.label}
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <p className="node-meta">
-                    Open conversation mode — use the message box below to chat with {figureName}, or click <strong>Restart</strong> to pick a guided story path.
-                  </p>
-                )
+              {activeChoices.length > 0 ? (
+                <>
+                  <h3>
+                    {isTyping ? `${figureName} is responding...` : "Choose your response:"}
+                  </h3>
+                  <div className="choice-buttons">
+                    {activeChoices.map((choice, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        className="choice-btn"
+                        disabled={isTyping}
+                        onClick={() => onSelectChoice(choice, idx)}
+                      >
+                        {choice.label}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : !currentNode.isEnding ? (
+                <p className="node-meta">
+                  Open conversation mode — use the message box below to chat with {figureName}, or click <strong>Restart</strong> to pick a guided story path.
+                </p>
               ) : (
                 !isTyping && (
                   <div className="ending-box bubble-enter">
@@ -257,7 +261,7 @@ export default function ChatScreen({
                     className="composer-input"
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
-                    placeholder={`Say hi to ${figureName}, ask for a song or video...`}
+                    placeholder={`Say hi to ${figureName}, ask for a song, album, or picture...`}
                     aria-label="Type a message"
                     maxLength={300}
                     disabled={isTyping}
@@ -271,7 +275,7 @@ export default function ChatScreen({
                   </button>
                 </div>
                 <span className="composer-hint">
-                  Try asking about &ldquo;Trench Town&rdquo;, &ldquo;Rastafari&rdquo;, &ldquo;family&rdquo;, &ldquo;football&rdquo;, &ldquo;legacy&rdquo;, or &ldquo;most popular song&rdquo;.
+                  Try asking about &ldquo;Trench Town&rdquo;, &ldquo;Rastafari&rdquo;, &ldquo;albums&rdquo;, &ldquo;a photo of Bob Marley&rdquo;, or &ldquo;most popular song&rdquo;.
                 </span>
               </form>
             </div>

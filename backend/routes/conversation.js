@@ -50,10 +50,10 @@ function matchesKeyword(normalizedText, keyword) {
 }
 
 /**
- * Resolves a typed message to a deterministic intent reply and optional media attachment.
+ * Resolves a typed message to a deterministic intent reply, optional media attachment, and optional follow-up choices.
  * @param {string} messageText - User's typed message.
  * @param {Object} intents - Intent definitions loaded from `bobMarleyDialogue.json`.
- * @returns {{intent: string, reply: string, media: Object|null}} Matched intent payload or fallback response.
+ * @returns {{intent: string, reply: string, media: Object|null, factUnlocked: string|null, followUpChoices: Array<Object>|null}}
  */
 function resolveIntent(messageText, intents) {
   if (!intents) {
@@ -61,7 +61,8 @@ function resolveIntent(messageText, intents) {
       intent: "fallback",
       reply: "I'm not sure how to answer that. Try choosing one of the options above!",
       media: null,
-      factUnlocked: null
+      factUnlocked: null,
+      followUpChoices: null
     };
   }
 
@@ -76,10 +77,13 @@ function resolveIntent(messageText, intents) {
     "family_info",
     "football_info",
     "legacy_info",
+    "bob_picture",
     "popular_song",
     "favourite_song",
-    "first_hit",
+    "first_album",
+    "final_album",
     "popular_album",
+    "album_overview",
     "popular_video",
     "well_known_song",
     "where_listen",
@@ -101,7 +105,8 @@ function resolveIntent(messageText, intents) {
         intent: key,
         reply: entry.reply,
         media: entry.media || null,
-        factUnlocked: entry.factUnlocked || null
+        factUnlocked: entry.factUnlocked || null,
+        followUpChoices: entry.followUpChoices || null
       };
     }
   }
@@ -110,16 +115,11 @@ function resolveIntent(messageText, intents) {
     intent: "fallback",
     reply: intents.fallback?.reply || "Try one of the conversation choices above.",
     media: intents.fallback?.media || null,
-    factUnlocked: null
-  };
-
-
-  return {
-    intent: "fallback",
-    reply: intents.fallback?.reply || "Try one of the conversation choices above.",
-    media: intents.fallback?.media || null
+    factUnlocked: null,
+    followUpChoices: null
   };
 }
+
 // GET /api/conversation/profile
 router.get("/profile", (_req, res) => {
   try {

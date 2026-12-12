@@ -33,7 +33,7 @@
 }
 
 html[data-theme="inverted"] {
-  --page-bg: #f3f6f4; /* page background never changes with the theme */
+  --page-bg: #0b120e;
   --surface: #000000;
   --surface-alt: #121212;
   --surface-soft: #1c1c1c;
@@ -88,6 +88,13 @@ body {
 .app-shell.no-animations *::after {
   animation: none !important;
   transition: none !important;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #f9a825;
+  outline-offset: 2px;
 }
 
 .app-header {
@@ -182,7 +189,6 @@ body {
   background-color: var(--surface-soft);
 }
 
-/* Text sitting directly on the (unchanged) page background keeps its original colour. */
 .app-content > p {
-  color: #1c2620;
+  color: var(--text);
 }

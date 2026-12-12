@@ -21,13 +21,6 @@
   min-width: 0;
 }
 
-@media (max-width: 860px) {
-  .chat-stage {
-    flex-direction: column;
-    gap: 8px;
-  }
-}
-
 .chat-layout {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -96,7 +89,7 @@
   color: var(--text-muted);
 }
 
-/* Hidden on desktop, shown on mobile <= 768px */
+/* Hidden on desktop, shown on mobile <= 860px */
 .mobile-drawer-bar {
   display: none;
   margin-top: 0.75rem;
@@ -190,8 +183,9 @@
 .media-image {
   display: block;
   width: 100%;
-  max-height: 240px;
-  object-fit: cover;
+  max-height: 340px;
+  object-fit: contain;
+  background-color: var(--surface-alt);
 }
 
 .bubble-enter {
@@ -410,7 +404,12 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
+  .chat-stage {
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .chat-layout {
     grid-template-columns: 1fr;
   }

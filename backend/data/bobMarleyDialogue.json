@@ -23,16 +23,14 @@
     ]
   },
   "nodes": {
-
     "open_chat": {
       "id": "open_chat",
       "era": "Late 1970s · Kingston, Jamaica",
       "location": "56 Hope Road, Kingston",
-      "text": "Greetings, friend! Peace, love, and good vibrations to you, ya know? Pull up a chair here at Hope Road. We don't need any set path today—ask me about my songs, albums, or music videos, or just tell me what's on your mind.",
+      "text": "Greetings, friend! Peace, love, and good vibrations to you, ya know? Pull up a chair here at Hope Road. We don't need any set path today—ask me about my songs, albums, music videos, or a picture of me, or just tell me what's on your mind.",
       "factUnlocked": null,
       "choices": []
     },
-    
     "trench_town": {
       "id": "trench_town",
       "era": "1960s · Kingston, Jamaica",
@@ -209,81 +207,131 @@
       "reply": "My life is only important if I can help plenty of people. I don't care about riches—my richness is life forever. If future generations remember anything, let it be One Love: emancipate yourselves from mental slavery, stand up for your rights, and unite.",
       "factUnlocked": "Bob Marley was posthumously awarded the Jamaican Order of Merit in 1981 and inducted into the Rock and Roll Hall of Fame in 1994."
     },
+    "bob_picture": {
+      "keywords": [
+        "photo",
+        "picture",
+        "portrait",
+        "favourite picture",
+        "favorite picture",
+        "favourite photo",
+        "favorite photo",
+        "image of you",
+        "picture of you",
+        "photo of you",
+        "picture of bob",
+        "photo of bob",
+        "look like"
+      ],
+      "reply": "Here is one of my favourite portraits, my friend—captured with a big smile, dreadlocks flowing, and the red, gold, and green spirit shining through! Music and joy always bring out that laugh.",
+      "factUnlocked": "The red, gold, and green colours associated with Bob Marley represent the Rastafari movement and the Ethiopian flag—symbolising life, the sun's wealth, and the earth.",
+      "media": {
+        "type": "image",
+        "title": "Bob Marley smiling portrait in red, gold, and green",
+        "url": "/images/bob-marley-picture.png"
+      }
+    },
     "popular_song": {
-      "keywords": ["most popular song", "biggest hit", "top song", "number one song", "most streamed"],
-      "reply": "People all over the world sing along to 'Three Little Birds' and 'One Love'—those melodies travel everywhere! Have a listen right here.",
+      "keywords": ["most popular song", "biggest hit", "top song", "number one song", "most streamed", "could you be loved"],
+      "reply": "If you look at the numbers, 'Could You Be Loved' is my biggest song—that groove caught on everywhere and still moves crowds today! Have a listen right here.",
+      "factUnlocked": "'Could You Be Loved' (1980) became Bob Marley's biggest song by streaming/chart numbers and reached number one on the dance chart.",
       "media": {
         "type": "spotify",
-        "title": "Three Little Birds – Bob Marley & The Wailers",
-        "embedUrl": "https://open.spotify.com/embed/track/6A9mKJOFRPMP2vhcNmrf61"
+        "title": "Could You Be Loved – Bob Marley & The Wailers",
+        "url": "https://open.spotify.com/embed/track/5O4erNlJ74PIF6kGol1ZrC?utm_source=generator&si=d8425e4e3be844c7"
       }
     },
     "favourite_song": {
-      "keywords": ["favourite song", "favorite song", "love singing", "personal favourite", "personal favorite"],
+      "keywords": ["favourite song", "favorite song", "love singing", "personal favourite", "personal favorite", "redemption song"],
       "reply": "'Redemption Song' holds a very special place in my soul—just me, my acoustic guitar, and Marcus Garvey's message about freeing our minds from mental slavery.",
+      "factUnlocked": "'Redemption Song' (1980) quotes Pan-Africanist leader Marcus Garvey's 1937 speech in Nova Scotia: 'Emancipate yourselves from mental slavery.'",
       "media": {
         "type": "spotify",
         "title": "Redemption Song – Bob Marley & The Wailers",
-        "embedUrl": "https://open.spotify.com/embed/track/26PwuMotZqcczKLHi4Htz3"
+        "url": "https://open.spotify.com/embed/track/7MKcM6TfaGKQVFfhstCbOw?utm_source=generator&si=d9653fbd15774571"
       }
     },
-    "first_hit": {
-      "keywords": ["first hit", "first song", "first single", "started it all", "simmer down"],
-      "reply": "Our first big breakthrough in Jamaica was 'Simmer Down' back in 1964 at Studio One with The Skatalites. We were calling on the rude boys in Kingston to cool down and come together.",
+    "first_album": {
+      "keywords": ["first album", "earliest album", "debut album", "burnin", "burnin'", "first"],
+      "reply": "'Burnin'' (1973) was our first major international album with Island—it carried 'Get Up, Stand Up' and 'I Shot the Sheriff', songs born from standing firm for justice and truth.",
+      "factUnlocked": "Released in October 1973, 'Burnin'' was the final album by The Wailers featuring Bob Marley, Peter Tosh, and Bunny Wailer together.",
       "media": {
         "type": "spotify",
-        "title": "Simmer Down – The Wailers",
-        "embedUrl": "https://open.spotify.com/embed/track/4n2H6F2M3x5M0L3s6j7q8P"
+        "title": "Burnin' – Bob Marley & The Wailers",
+        "url": "https://open.spotify.com/embed/album/25WE9xmZIYadg5lhdgscTJ?utm_source=generator&si=92b091cf855d41ac"
+      }
+    },
+    "final_album": {
+      "keywords": ["final album", "last album", "most recent album", "latest album", "uprising", "last", "final"],
+      "reply": "'Uprising' (1980) was my final studio album—full of fire, faith, and songs like 'Redemption Song' and 'Could You Be Loved'.",
+      "factUnlocked": "Released in June 1980, 'Uprising' was the last studio album Bob Marley released during his lifetime.",
+      "media": {
+        "type": "spotify",
+        "title": "Uprising – Bob Marley & The Wailers",
+        "url": "https://open.spotify.com/embed/album/321q9p7PELvzcFAWxml7VX?utm_source=generator&si=4fcc338209bf4837"
       }
     },
     "popular_album": {
-      "keywords": ["album", "record", "legend", "exodus", "best album", "popular album"],
-      "reply": "'Exodus' (1977) poured out our heart while we were in London, and 'Legend' brings together the anthems that united millions around the world.",
+      "keywords": ["popular album", "most popular album", "best album", "biggest album", "legend", "most popular"],
+      "reply": "'Legend' is my most popular album—it brings together the anthems that united millions around the world. Spin the Deluxe edition right here!",
+      "factUnlocked": "Released posthumously in 1984, 'Legend' is the best-selling reggae album of all time.",
       "media": {
         "type": "spotify",
-        "title": "Legend (Deluxe Edition) – Bob Marley & The Wailers",
-        "embedUrl": "https://open.spotify.com/embed/album/4m2880jivSbbyEGAKfITCa"
+        "title": "Legend (Deluxe) – Bob Marley & The Wailers",
+        "url": "https://open.spotify.com/embed/album/04VRfesff9bgDA2Q8J2oDo?utm_source=generator&si=9deeda7c906c4b47"
       }
     },
+    "album_overview": {
+      "keywords": ["album", "albums", "record", "records", "discography"],
+      "reply": "We made plenty of music over the years, friend! Which album would you like to hear about—my first album ('Burnin''), my final album ('Uprising'), or my most popular album ('Legend')?",
+      "followUpChoices": [
+        { "label": "Ask about your first album ('Burnin'')", "message": "Tell me about your first album" },
+        { "label": "Ask about your final album ('Uprising')", "message": "Tell me about your final album" },
+        { "label": "Ask about your most popular album ('Legend')", "message": "Tell me about your most popular album" }
+      ]
+    },
     "popular_video": {
-      "keywords": ["video", "music video", "watch", "youtube", "live performance"],
-      "reply": "Here is 'Is This Love'—filmed in London at the Keskidee Centre, full of joy, dancing, and community spirit!",
+      "keywords": ["video", "music video", "three little birds", "animation", "animated"],
+      "reply": "Here is the 'Three Little Birds' video—a light, uplifting animated story to remind you not to worry about a thing, 'cause every little thing gonna be alright!",
+      "factUnlocked": "The animated video for 'Three Little Birds' pairs Bob Marley's uplifting 1977 song with colorful storybook animation.",
       "media": {
         "type": "youtube",
-        "title": "Bob Marley & The Wailers – Is This Love (Official Music Video)",
-        "embedUrl": "https://www.youtube.com/embed/CHekNnySAfM"
+        "title": "Bob Marley & The Wailers – Three Little Birds (Official Video)",
+        "url": "https://www.youtube.com/embed/HNBCVM4KbUM?si=ERvqqFx9U5jmO5_V"
       }
     },
     "well_known_song": {
-      "keywords": ["song", "music", "track", "sing", "anthem", "no woman no cry", "buffalo soldier", "jamming"],
-      "reply": "'No Woman, No Cry' takes me straight back to the government yards in Trench Town, sharing cornmeal porridge and remembering good friends we lost along the way.",
+      "keywords": ["no woman no cry", "first popular song", "international breakthrough", "song", "music", "track", "sing", "anthem"],
+      "reply": "'No Woman, No Cry' was my first big song in terms of international recognition—taking me straight back to the government yards in Trench Town, sharing cornmeal porridge and keeping hope alive.",
+      "factUnlocked": "The live recording of 'No Woman, No Cry' at London's Lyceum Theatre in 1975 became Bob Marley's international breakthrough song.",
       "media": {
         "type": "spotify",
-        "title": "No Woman, No Cry (Live) – Bob Marley & The Wailers",
-        "embedUrl": "https://open.spotify.com/embed/track/423hwXFgoN8RYmqMKolc2l"
+        "title": "No Woman, No Cry – Bob Marley & The Wailers",
+        "url": "https://open.spotify.com/embed/track/3PQLYVskjUeRmRIfECsL0X?utm_source=generator&si=f78f0fae026b42da"
       }
     },
     "where_listen": {
       "keywords": ["listen", "spotify", "stream", "audio", "playlist"],
-      "reply": "You can spin the full 'Legend' collection right here and let the roots rhythm roll!",
+      "reply": "You can check out my official Spotify artist page right here and let the roots rhythm roll!",
       "media": {
         "type": "spotify",
-        "title": "Legend – Bob Marley & The Wailers",
-        "embedUrl": "https://open.spotify.com/embed/album/4m2880jivSbbyEGAKfITCa"
+        "title": "Bob Marley – Spotify Artist Page",
+        "url": "https://open.spotify.com/embed/artist/2QsynagSdAqZj3U9HgDzjD?utm_source=generator&si=db032e2cfe1c4f87"
       }
     },
     "where_watch": {
-      "keywords": ["concert", "show", "stage", "film", "clip"],
-      "reply": "Check out this classic clip from 'Is This Love'—nothing beats seeing the spirit of the music come alive!",
+      "keywords": ["watch", "youtube", "concert", "show", "stage", "film", "clip", "clips", "videos"],
+      "reply": "You can watch music videos, live performances, and clips over on my official YouTube channel right here!",
       "media": {
-        "type": "youtube",
-        "title": "Bob Marley & The Wailers – Is This Love",
-        "embedUrl": "https://www.youtube.com/embed/CHekNnySAfM"
+        "type": "link",
+        "title": "Bob Marley Official YouTube Channel",
+        "linkLabel": "Watch on Bob Marley's Official YouTube Channel",
+        "url": "https://youtube.com/@bobmarley?si=vPR7EBpVJj1r2ZKm"
       }
     },
     "greeting": {
       "keywords": ["hello", "hi", "hey", "greetings", "good morning", "good evening", "yo", "wagwan", "what's up"],
-      "reply": "One Love, my friend! Good to have you here at 56 Hope Road. Ask me anything about my music, Trench Town, Rastafari, football, or my life's journey."
+      "reply": "One Love, my friend! Good to have you here at 56 Hope Road. Ask me anything about my music, Trench Town, Rastafari, football, a picture of me, or my life's journey."
     },
     "goodbye": {
       "keywords": ["bye", "goodbye", "see you", "later", "take care", "farewell"],
@@ -291,7 +339,7 @@
     },
     "fallback": {
       "keywords": [],
-      "reply": "I hear you, friend, though I only speak on my own life, music, and times in Jamaica. Try asking me about Trench Town, Rastafari, my family, football, my legacy, or my favorite songs!"
+      "reply": "I hear you, friend, though I only speak on my own life, music, and times in Jamaica. Try asking me about Trench Town, Rastafari, my family, football, a picture of me, or my songs and albums!"
     }
   }
 }
