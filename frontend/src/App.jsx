@@ -9,6 +9,32 @@ import ChatScreen from "./components/ChatScreen";
 import { HowItWorksModal, SettingsModal } from "./components/InfoModals";
 import "./App.css";
 
+const SETTINGS_STORAGE_KEY = "voicesOfHistory.settings";
+
+const DEFAULT_SETTINGS = {
+  typingPacing: true,
+  animations: true,
+  textSize: "normal" // "normal" | "large"
+};
+
+/**
+ * Loads saved user settings from localStorage, falling back to defaults.
+ * @returns {{typingPacing: boolean, animations: boolean, textSize: "normal"|"large"}} Initial settings.
+ */
+function loadSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY));
+    if (saved && typeof saved === "object") {
+      const merged = { ...DEFAULT_SETTINGS, ...saved };
+      if (merged.textSize !== "large") merged.textSize = "normal";
+      return merged;
+    }
+  } catch {
+    // Ignore unreadable or unavailable storage.
+  }
+  return { ...DEFAULT_SETTINGS };
+}
+
 /**
  * Appends a historical fact to the list only if it has not already been unlocked.
  * @param {string[]} prevFacts - Existing unlocked facts.
@@ -54,10 +80,18 @@ export default function App() {
 
   const [showHowItWorks, setShowHowItWorks] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
-  const [settings, setSettings] = useState({
-    typingPacing: true,
-    animations: true
-  });
+  const [settings, setSettings] = useState(loadSettings);
+
+  // Apply the text size to the <html> element so every rem-based size scales,
+  // and remember the choice between visits.
+  useEffect(() => {
+    document.documentElement.dataset.textSize = settings.textSize;
+    try {
+      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+    } catch {
+      // Storage may be unavailable (private mode); the setting still works for this session.
+    }
+  }, [settings]);
 
   useEffect(() => {
     async function fetchProfile() {
