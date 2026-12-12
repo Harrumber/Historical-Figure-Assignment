@@ -2,6 +2,12 @@
   box-sizing: border-box;
 }
 
+/* Text size setting: all sizes in the site are rem-based, so changing the
+   root size scales everything. "normal" keeps the browser default (16px). */
+html[data-text-size="large"] {
+  font-size: 125%;
+}
+
 body,
 .app-shell {
   background: transparent;

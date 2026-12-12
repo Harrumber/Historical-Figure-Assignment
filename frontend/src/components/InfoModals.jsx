@@ -90,8 +90,8 @@ export function HowItWorksModal({ isOpen, onClose }) {
  * Modal dialog allowing users to toggle typing pacing and UI animations.
  * @param {Object} props - Component props.
  * @param {boolean} props.isOpen - Whether the modal is visible.
- * @param {{typingPacing: boolean, animations: boolean}} props.settings - Current user settings.
- * @param {function({typingPacing: boolean, animations: boolean}): void} props.onUpdateSettings - State updater for settings.
+ * @param {{typingPacing: boolean, animations: boolean, textSize: "normal"|"large"}} props.settings - Current user settings.
+ * @param {function(Object): void} props.onUpdateSettings - State updater for settings.
  * @param {function(): void} props.onClose - Callback to close the modal.
  * @returns {JSX.Element|null}
  */
@@ -129,6 +129,33 @@ export function SettingsModal({ isOpen, settings, onUpdateSettings, onClose }) {
         </div>
 
         <div className="modal-body settings-list">
+          <fieldset className="setting-row text-size-setting">
+            <legend className="text-size-legend">Text Size</legend>
+            <p>Switch between the standard text size and a larger size that is easier to read.</p>
+            <div className="text-size-options">
+              <label className="text-size-option">
+                <input
+                  type="radio"
+                  name="text-size"
+                  value="normal"
+                  checked={settings.textSize !== "large"}
+                  onChange={() => onUpdateSettings({ ...settings, textSize: "normal" })}
+                />
+                <span>Normal</span>
+              </label>
+              <label className="text-size-option">
+                <input
+                  type="radio"
+                  name="text-size"
+                  value="large"
+                  checked={settings.textSize === "large"}
+                  onChange={() => onUpdateSettings({ ...settings, textSize: "large" })}
+                />
+                <span>Larger</span>
+              </label>
+            </div>
+          </fieldset>
+
           <label className="setting-row">
             <div>
               <strong>Realistic Typing Pacing</strong>
