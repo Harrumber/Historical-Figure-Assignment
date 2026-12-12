@@ -14,12 +14,10 @@ import BobMarleySprite from "./BobMarleySprite";
  *
  * @param {Object} props - Component props.
  * @param {Object} [props.figure] - Historical figure metadata (`name`, `years`, `title`, `era`, `bio`).
- * @param {Array<Object>} [props.topics] - Available guided conversation topics (`id`, `label`, `description`).
- * @param {Object} [props.profile] - Optional combined profile payload (`{ figure, topics }`).
+ * @param {Array<Object>} [props.topics] - Available guided conversation topics (`id`, `title`, `description`).
+ * @param {Object} [props.profile] - Combined profile payload from `bobmarleydialogue.json`.
  * @param {boolean} [props.serverOnline=true] - Live backend health status.
  * @param {function(string): void} props.onStart - Starts a conversation with the chosen topic ID or `"open_chat"`.
- * @param {function(): void} [props.onOpenAbout] - Optional handler to open the About modal.
- * @param {function(): void} [props.onOpenSettings] - Optional handler to open the Settings modal.
  * @returns {JSX.Element}
  */
 export default function IntroScreen({
@@ -27,21 +25,24 @@ export default function IntroScreen({
   topics,
   profile,
   serverOnline = true,
-  onStart,
-  onOpenAbout,
-  onOpenSettings
+  onStart
 }) {
-  const figureData = figure || profile?.figure || {
-    name: "Bob Marley",
-    years: "1945 – 1981",
-    title: "Reggae Pioneer & Cultural Icon",
-    era: "1960s–1980s · Kingston, Jamaica",
-    bio: "Robert Nesta Marley brought Jamaican reggae music and messages of unity, peace, and spiritual liberation to audiences around the globe."
+  const figureData = figure || {
+    name: profile?.name || "Bob Marley",
+    years: profile?.years || "1945–1981",
+    title:
+      profile?.tagline ||
+      profile?.figure?.title ||
+      "Reggae Pioneer · Cultural Icon · Voice for Peace & Unity",
+    bio:
+      profile?.intro ||
+      profile?.figure?.bio ||
+      "Step into Kingston, Jamaica in the late 1970s. Speak with Bob Marley about his music, his Rastafari beliefs, political turmoil in Jamaica, and his mission to unite people through reggae."
   };
 
   const topicList = topics || profile?.topics || [];
   const [selectedTopic, setSelectedTopic] = useState(
-    topicList[0]?.id || "music_roots"
+    topicList[0]?.id || "trench_town"
   );
 
   useEffect(() => {
@@ -72,49 +73,31 @@ export default function IntroScreen({
 
         <section className="intro-card" aria-label="Welcome">
           <div className="intro-topbar">
-            <span className="intro-eyebrow">Voices of History</span>
-            <div className="intro-topbar-actions">
-              <span
-                className={`status-pill ${serverOnline ? "online" : "offline"}`}
-                aria-live="polite"
-              >
-                <span className="status-dot" />
-                {serverOnline ? "Online" : "Offline"}
-              </span>
-              {onOpenAbout && (
-                <button
-                  type="button"
-                  className="secondary-btn"
-                  onClick={onOpenAbout}
-                >
-                  About
-                </button>
-              )}
-              {onOpenSettings && (
-                <button
-                  type="button"
-                  className="secondary-btn"
-                  onClick={onOpenSettings}
-                >
-                  Settings
-                </button>
-              )}
-            </div>
+            <span
+              className={`status-pill ${serverOnline ? "online" : "offline"}`}
+              aria-live="polite"
+            >
+              <span className="status-dot" />
+              {serverOnline ? "Online" : "Offline"}
+            </span>
           </div>
 
           <header className="intro-header">
-            <h1>{figureData.name}</h1>
-            <p className="intro-subtitle">
-              {figureData.years} · {figureData.title}
-            </p>
-            <p className="intro-bio">{figureData.bio}</p>
+            <div>
+              <h1>{figureData.name}</h1>
+              <p className="tagline">
+                {figureData.years} · {figureData.title}
+              </p>
+            </div>
           </header>
+
+          <p className="intro-bio">{figureData.bio}</p>
 
           <form className="intro-form" onSubmit={handleSubmit}>
             <label htmlFor="topic-select" className="topic-label">
               Choose a Historical Topic
             </label>
-<select
+            <select
               id="topic-select"
               className="topic-select"
               value={selectedTopic}

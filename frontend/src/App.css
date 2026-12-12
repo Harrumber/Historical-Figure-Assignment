@@ -15,6 +15,7 @@ body {
 }
 
 .app-shell {
+  position: relative;
   min-height: 100vh;
 }
 
@@ -26,10 +27,13 @@ body {
 }
 
 .app-header {
+  position: relative;
+  z-index: 10;
   background: #14361d;
   color: #ffffff;
   padding: 18px 24px;
   border-bottom: 4px solid #f9a825;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .app-header-inner {
@@ -74,12 +78,16 @@ body {
 }
 
 .app-content {
+  position: relative;
+  z-index: 1;
   max-width: 1040px;
   margin: 28px auto;
   padding: 0 16px;
 }
 
 .error-banner {
+  position: relative;
+  z-index: 5;
   display: flex;
   justify-content: space-between;
   align-items: center;
