@@ -20,17 +20,13 @@ Bournemouth University Software Engineering Group Assignment — an interactive 
 ## Running Locally
 
 1. **Backend:**
-   cd backend
-   npm install
-   npm start
+   'cd backend' then 'npm install' then 'npm start'
 
 2. **Frontend (in a second terminal):**
-   cd frontend
-   npm install
-   npm run dev
+   'cd frontend' then 'npm install' then 'npm run dev'
 
 3. **Generate JSDoc HTML Documentation (from project root):**
-   npm run docs
-   Open `docs/index.html` in your browser to view the generated documentation.
+   npm run docs' then 
+   open `docs/index.html` in your browser to view the generated documentation.
    Or
-   npx http-server docs -p 8080
+   'npx http-server docs -p 8080'
